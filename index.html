@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Serenity Ultimate V3+ | Musique & Bien-être</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Palette Premium Étendue */
+            --primary: #4A90E2; 
+            --primary-dark: #357ABD;
+            --secondary: #81D4FA; /* Ciel */
+            --accent: #FF8A65;   /* Corail (Action) */
+            --purple: #9575CD;   /* Spirituel/Mental */
+            --teal: #4DB6AC;     /* Ancrage/Sol */
+            
+            --tension: #FF7043;
+            --relax: #66BB6A;
+
+            /* Couleurs Module Musique */
+            --music-calm: #90CAF9;
+            --music-joy: #FFF59D;
+            --music-fire: #EF9A9A;
+            
+            --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            --glass-bg: rgba(255, 255, 255, 0.92);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            --radius: 24px;
+            
+            --text-dark: #2C3E50;
+            --text-light: #78909C;
+        }
+
+        * { box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 100px; /* Espace nav */
+            overflow-x: hidden;
+        }
+
+        /* TYPOGRAPHIE */
+        h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--text-dark); margin-top: 0; }
+        h1 { font-size: 1.8rem; }
+        h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+
+        /* STRUCTURE */
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* ELEMENTS UI */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.25);
+            display: flex; justify-content: center; align-items: center; gap: 8px;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); box-shadow: none; }
+        .btn-purple { background: var(--purple); box-shadow: 0 4px 12px rgba(149, 117, 205, 0.3); }
+        .btn-teal { background: var(--teal); box-shadow: 0 4px 12px rgba(77, 182, 172, 0.3); }
+
+        /* NAVIGATION BOTTOM */
+        .bottom-nav {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            width: 95%; max-width: 500px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 12px 10px;
+            border-radius: 35px;
+            display: flex; justify-content: space-around;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            z-index: 9999;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center;
+            color: var(--text-light); font-size: 0.7rem; font-weight: 600;
+            cursor: pointer; transition: 0.3s; padding: 5px; min-width: 60px;
+        }
+        .nav-item svg { width: 24px; height: 24px; margin-bottom: 4px; fill: currentColor; transition: 0.3s; }
+        .nav-item.active { color: var(--primary); }
+        .nav-item.active svg { transform: translateY(-4px); }
+
+        /* TABS (Sub-navigation) */
+        .tabs-scroll { display: flex; overflow-x: auto; gap: 10px; padding-bottom: 10px; margin-bottom: 10px; scrollbar-width: none; }
+        .tabs-scroll::-webkit-scrollbar { display: none; }
+        .tab-chip {
+            padding: 10px 20px; background: white; border-radius: 30px;
+            white-space: nowrap; font-weight: 600; font-size: 0.9rem;
+            color: var(--text-light); border: 1px solid transparent; transition: 0.3s;
+        }
+        .tab-chip.active { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(74, 144, 226, 0.2); }
+
+        /* VIEW MANAGEMENT */
+        .view { display: none; opacity: 0; animation: fadeIn 0.4s forwards; }
+        .view.active { display: block; }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* --- MODULES SPECIFIC STYLES --- */
+
+        /* 1. DASHBOARD */
+        .quote-card {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            color: white; padding: 30px; text-align: center;
+        }
+        .quote-text { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-style: italic; line-height: 1.4; }
+        .mini-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+        .mini-stat { background: white; padding: 15px; border-radius: 16px; text-align: center; }
+
+        /* 2. BODY TOOLS */
+        .circle-container { height: 260px; display: flex; justify-content: center; align-items: center; position: relative; margin: 20px 0; }
+        .visual-circle {
+            width: 160px; height: 160px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            color: white; font-size: 1.2rem; font-weight: 700;
+            box-shadow: 0 0 40px rgba(74, 144, 226, 0.3);
+            position: relative; z-index: 2; transition: all 0.5s ease;
+            text-align: center; padding: 15px;
+        }
+        
+        /* 2b. MUSIC STYLES */
+        .music-edu { font-size: 0.9rem; color: var(--text-dark); background: #f4f6f8; padding: 15px; border-radius: 12px; margin-bottom: 20px; border-left: 4px solid var(--primary); }
+        .music-slot { margin-bottom: 20px; padding: 15px; border-radius: 16px; border: 1px solid rgba(0,0,0,0.05); }
+        .music-input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd; margin-bottom: 10px; font-family: inherit; }
+        .music-actions { display: flex; gap: 10px; }
+
+        /* 2c. ANCRAGE STYLES */
+        .grounding-step { text-align: center; }
+        .grounding-icon { font-size: 4rem; margin-bottom: 10px; display: block; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .counter-btn { width: 60px; height: 60px; border-radius: 50%; font-size: 1.5rem; margin: 5px; border: 2px solid var(--teal); background: white; color: var(--teal); cursor: pointer; }
+        .counter-btn.done { background: var(--teal); color: white; }
+
+        /* 3. MIND TOOLS */
+        .affirmation-list { max-height: 300px; overflow-y: auto; }
+        .affirmation-item { padding: 15px; background: rgba(255,255,255,0.6); margin-bottom: 10px; border-radius: 12px; border-left: 4px solid var(--purple); font-size: 0.95rem; }
+        
+        .cbt-input { width: 100%; border: 2px solid #eee; padding: 15px; border-radius: 15px; font-family: inherit; margin-bottom: 15px; transition: 0.3s; }
+        .cbt-input:focus { border-color: var(--purple); }
+        .cbt-result { background: rgba(149, 117, 205, 0.1); padding: 20px; border-radius: 16px; margin-top: 15px; border-left: 4px solid var(--purple); display: none; }
+
+        /* TEST UI */
+        .radio-label { padding: 15px; border-radius: 12px; border: 2px solid #eee; margin-bottom: 10px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .radio-label.selected { background: var(--primary); color: white; border-color: var(--primary); }
+        .progress-bar { height: 6px; background: #eee; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+        .progress-fill { height: 100%; background: var(--primary); transition: 0.4s; }
+
+        .history-item { padding: 15px; background: rgba(255,255,255,0.6); margin-bottom: 10px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .history-score { font-size: 1.5rem; font-weight: 800; }
+        .history-score.low { color: var(--relax); }
+        .history-score.moderate { color: #FF9800; }
+        .history-score.high { color: var(--tension); }
+
+        /* Responsive */
+        @media(max-width:400px) {
+            h1 { font-size: 1.5rem; }
+            .btn { font-size: 0.9rem; padding: 12px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- VUE 1: HOME / DASHBOARD -->
+    <div class="view active" id="view-home">
+        <h1>🌸 Serenity Ultimate V3+</h1>
+        
+        <div class="card quote-card">
+            <div class="quote-text" id="daily-quote">
+                "La sérénité ne vient pas de l'absence de tempêtes, mais de la paix au cœur de la tempête."
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 Votre Bien-être</h2>
+            <div class="mini-stat-grid">
+                <div class="mini-stat" id="mood-stat">
+                    <div style="font-size:2rem;" id="mood-emoji">😊</div>
+                    <div style="font-size:0.8rem;color:var(--text-light)">Niveau de Stress</div>
+                    <div style="font-size:1.2rem;font-weight:700;margin-top:5px;color:var(--primary)" id="stress-level">Non évalué</div>
+                </div>
+                <div class="mini-stat">
+                    <div style="font-size:1.5rem;font-weight:800;color:var(--primary)" id="last-score">--</div>
+                    <div style="font-size:0.8rem;color:var(--text-light)">Dernier Score PSS</div>
+                    <div style="font-size:0.75rem;margin-top:3px;color:var(--text-light)" id="last-date">Aucun test</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎯 Actions Rapides</h2>
+            <button class="btn" style="margin-bottom:10px" onclick="router.navigate('body');bodyMgr.switch('breathing')">
+                🫁 Exercice de Respiration
+            </button>
+            <button class="btn btn-purple" onclick="router.navigate('mind');mindMgr.switch('affirmations')">
+                ✨ Affirmation du Jour
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>📈 Évaluez votre stress</h2>
+            <p style="color:var(--text-light);font-size:0.9rem">Test scientifique PSS-10 en 10 questions</p>
+            <button class="btn btn-outline" onclick="router.navigate('test')">
+                Commencer le Test
+            </button>
+        </div>
+    </div>
+
+    <!-- VUE 2: BODY (Respiration, Musique, Ancrage) -->
+    <div class="view" id="view-body">
+        <h1>🧘 Outils Corporels</h1>
+        
+        <div class="tabs-scroll">
+            <div class="tab-chip active" onclick="bodyMgr.switch('breathing', this)">Respiration</div>
+            <div class="tab-chip" onclick="bodyMgr.switch('muscles', this)">Relaxation Musculaire</div>
+            <div class="tab-chip" onclick="bodyMgr.switch('music', this)">Musique</div>
+            <div class="tab-chip" onclick="bodyMgr.switch('grounding', this)">Ancrage 5-4-3-2-1</div>
+        </div>
+
+        <!-- BREATHING TAB -->
+        <div class="body-tab" id="tab-breathing">
+            <div class="card">
+                <h2>🫁 Exercices de Respiration</h2>
+                
+                <div class="music-edu" style="border-color:var(--secondary)">
+                    <strong>💡 Pourquoi ça marche ?</strong><br>
+                    La respiration contrôlée active le système nerveux parasympathique, réduisant immédiatement le cortisol (hormone du stress) et ralentissant le rythme cardiaque. C'est l'un des outils les plus puissants pour calmer l'anxiété en temps réel.
+                </div>
+
+                <div style="margin-bottom:15px">
+                    <label style="font-weight:600;display:block;margin-bottom:8px">Choisissez une technique :</label>
+                    <select id="breathing-select" style="width:100%;padding:12px;border-radius:12px;border:2px solid #eee;font-family:inherit">
+                        <option value="0">Cohérence Cardiaque (5s-5s)</option>
+                        <option value="1">Box Breathing - Navy SEALS (4-4-4-4)</option>
+                        <option value="2">4-7-8 - Dr. Weil (Sommeil)</option>
+                        <option value="3">Triangle (3-3-3)</option>
+                        <option value="4">Respiration Profonde (6s-8s)</option>
+                        <option value="5">Relaxation Express (2s-4s)</option>
+                    </select>
+                </div>
+
+                <div class="circle-container">
+                    <div class="visual-circle" id="breath-circle" style="background:var(--secondary)">
+                        INSPIREZ
+                    </div>
+                </div>
+
+                <button class="btn" id="breath-btn" onclick="breathApp.toggle()">▶ Commencer</button>
+                
+                <div class="music-edu" style="margin-top:20px;border-color:var(--teal)">
+                    <strong>📚 Descriptions des techniques :</strong><br><br>
+                    
+                    <strong>1. Cohérence Cardiaque (5-5)</strong><br>
+                    Inspirez 5 secondes, expirez 5 secondes. Pratiquée 3×5 min/jour, elle régule le système nerveux, améliore la variabilité cardiaque et réduit l'anxiété durablement. Idéale le matin, midi et soir.<br><br>
+                    
+                    <strong>2. Box Breathing (4-4-4-4)</strong><br>
+                    Utilisée par les forces spéciales pour rester calme sous pression. Inspirez 4s, retenez 4s, expirez 4s, pause 4s. Augmente la concentration et réduit le stress instantanément.<br><br>
+                    
+                    <strong>3. 4-7-8 (Dr. Andrew Weil)</strong><br>
+                    Inspirez 4s, retenez 7s, expirez lentement 8s. Appelée "tranquillisant naturel", elle favorise l'endormissement et calme les crises d'anxiété. Répétez 4 cycles.<br><br>
+                    
+                    <strong>4. Triangle (3-3-3)</strong><br>
+                    Parfaite pour les débutants. Cycle rapide et simple : inspirez 3s, retenez 3s, expirez 3s. Accessible partout, même en réunion.<br><br>
+                    
+                    <strong>5. Respiration Profonde (6-8)</strong><br>
+                    Inspirez profondément 6s (gonflez le ventre), expirez lentement 8s. Active la relaxation musculaire et oxygène le cerveau. Idéale avant un événement stressant.<br><br>
+                    
+                    <strong>6. Relaxation Express (2-4)</strong><br>
+                    Inspirez 2s, expirez 4s. Ultra-rapide pour se recentrer en 30 secondes. Parfait en situation d'urgence (examen, conflit, panique).
+                </div>
+            </div>
+        </div>
+
+        <!-- MUSCLE RELAXATION TAB (NOUVEAU) -->
+        <div class="body-tab" id="tab-muscles" style="display:none">
+            <div class="card">
+                <h2>💪 Relaxation Musculaire Progressive</h2>
+                
+                <div class="music-edu" style="border-color:var(--tension)">
+                    <strong>🧠 Science de la libération musculaire (Dr. Edmund Jacobson) :</strong><br>
+                    Le stress s'accumule dans les muscles sous forme de <strong>tensions chroniques</strong>. Le système nerveux sympathique (mode "combat/fuite") maintient les muscles contractés, même au repos. La méthode Jacobson (1938) utilise le principe : <strong>contracter intensément → relâcher → ressentir la détente profonde</strong>. Cette technique libère l'énergie bloquée, réduit cortisol et tension artérielle, améliore sommeil et conscience corporelle.
+                </div>
+
+                <div style="margin-bottom:15px">
+                    <label style="font-weight:600;display:block;margin-bottom:8px">🎯 Choisissez un programme :</label>
+                    <select id="muscle-select" style="width:100%;padding:12px;border-radius:12px;border:2px solid #eee;font-family:inherit" onchange="muscleApp.loadProgram()">
+                        <option value="full">Programme Complet (15 min)</option>
+                        <option value="quick">Express (5 min)</option>
+                        <option value="face">Visage & Mâchoires</option>
+                        <option value="shoulders">Épaules & Nuque</option>
+                        <option value="hands">Mains & Avant-bras</option>
+                        <option value="legs">Jambes & Pieds</option>
+                    </select>
+                </div>
+
+                <div id="muscle-intro">
+                    <div class="music-edu" style="border-color:var(--primary);background:rgba(74, 144, 226, 0.05)">
+                        <strong>📋 Instructions de base :</strong><br>
+                        1. <strong>Installez-vous confortablement</strong> (assis ou allongé)<br>
+                        2. <strong>Contractez</strong> le groupe musculaire à 70% de votre force pendant <strong>5-7 secondes</strong><br>
+                        3. <strong>Relâchez brutalement</strong> et observez la sensation de détente pendant <strong>15-20 secondes</strong><br>
+                        4. <strong>Respirez profondément</strong> entre chaque groupe musculaire<br>
+                        5. Notez mentalement la différence tension/détente<br><br>
+                        ⚠️ <strong>Contre-indications :</strong> Blessures récentes, hypertension sévère non contrôlée (consultez d'abord un médecin).
+                    </div>
+                    <button class="btn" style="background:var(--tension)" onclick="muscleApp.start()">🚀 Démarrer l'Exercice Guidé</button>
+                </div>
+
+                <div id="muscle-exercise" style="display:none">
+                    <div style="text-align:center;padding:30px;background:rgba(255, 112, 67, 0.1);border-radius:16px;margin-bottom:20px">
+                        <div style="font-size:3rem;margin-bottom:15px" id="muscle-icon">💪</div>
+                        <h2 id="muscle-title" style="color:var(--tension);margin-bottom:10px">Groupe Musculaire</h2>
+                        <p style="font-size:1.1rem;line-height:1.6;color:var(--text-dark)" id="muscle-instruction">Instructions...</p>
+                        
+                        <div style="margin:25px 0">
+                            <div id="muscle-timer" style="font-size:3rem;font-weight:800;color:var(--tension);margin-bottom:10px">5</div>
+                            <div id="muscle-phase" style="font-size:1.2rem;font-weight:600;color:var(--primary)">CONTRACTEZ</div>
+                        </div>
+                        
+                        <div id="muscle-progress" style="font-size:0.9rem;color:var(--text-light)">Étape 1/12</div>
+                    </div>
+
+                    <button class="btn btn-outline" onclick="muscleApp.skip()">⏭️ Passer</button>
+                </div>
+
+                <div id="muscle-complete" style="display:none;text-align:center">
+                    <div style="font-size:4rem;margin-bottom:15px">✅</div>
+                    <h2>Session Terminée !</h2>
+                    <p style="font-size:1.1rem;color:var(--text-light);margin:20px 0">
+                        Votre corps a libéré les tensions accumulées.<br>
+                        Restez quelques instants pour savourer cette détente.
+                    </p>
+                    <button class="btn" style="background:var(--relax)" onclick="muscleApp.reset()">🔄 Recommencer</button>
+                </div>
+
+                <div class="music-edu" style="margin-top:20px;border-color:var(--purple)">
+                    <strong>🎯 Programmes détaillés :</strong><br><br>
+                    
+                    <strong>Programme COMPLET (15 min - 12 groupes)</strong><br>
+                    1. Mains (poings serrés) → Avant-bras<br>
+                    2. Biceps → Épaules (hausser)<br>
+                    3. Front (sourcils levés) → Yeux (plisser fort)<br>
+                    4. Mâchoires (serrer dents) → Langue (presser contre palais)<br>
+                    5. Nuque (menton vers poitrine) → Trapèzes<br>
+                    6. Dos (arquer) → Abdos (rentrer ventre)<br>
+                    7. Fessiers → Cuisses (tendre jambes)<br>
+                    8. Mollets (pointer orteils) → Pieds (recroqueviller orteils)<br><br>
+
+                    <strong>Programme EXPRESS (5 min - 4 zones)</strong><br>
+                    Idéal bureau ou urgence : Mains, Épaules, Visage, Abdos<br><br>
+
+                    <strong>Zone VISAGE & MÂCHOIRES</strong><br>
+                    Pour maux de tête, bruxisme, tensions faciales chroniques<br><br>
+
+                    <strong>Zone ÉPAULES & NUQUE</strong><br>
+                    Pour travail sur écran, posture assise prolongée<br><br>
+
+                    <strong>Zone MAINS & AVANT-BRAS</strong><br>
+                    Pour syndrome canal carpien, utilisation intensive ordinateur<br><br>
+
+                    <strong>Zone JAMBES & PIEDS</strong><br>
+                    Pour station debout, crampes, syndrome jambes sans repos
+                </div>
+
+                <div class="music-edu" style="margin-top:15px;border-color:var(--teal)">
+                    <strong>➕ AUTRES TECHNIQUES DE LIBÉRATION CORPORELLE :</strong><br><br>
+                    
+                    <strong>1. SCANNING CORPOREL (Body Scan)</strong><br>
+                    Parcourez mentalement chaque partie du corps de la tête aux pieds, en observant sans jugement les tensions. Relâchez consciemment chaque zone. 10-20 min. Utilisé en MBSR (Mindfulness).<br><br>
+                    
+                    <strong>2. SHAKING / SECOUEMENTS (TRE - Trauma Release)</strong><br>
+                    Secouez vigoureusement mains, bras, jambes pendant 2-3 min. Laissez le corps "vibrer" naturellement. Libère adrénaline résiduelle et tensions traumatiques. Inspiré du règne animal (gazelle après attaque).<br><br>
+                    
+                    <strong>3. AUTO-MASSAGE EXPRESS</strong><br>
+                    • <strong>Mâchoires :</strong> Massez articulation en cercles (TMJ)<br>
+                    • <strong>Trapèzes :</strong> Pétrissez épaules avec main opposée<br>
+                    • <strong>Tempes :</strong> Pressions circulaires douces<br>
+                    • <strong>Mains :</strong> Pressez point entre pouce/index<br>
+                    • <strong>Pieds :</strong> Roulez balle de tennis sous voûte plantaire<br><br>
+                    
+                    <strong>4. ÉTIREMENTS DYNAMIQUES</strong><br>
+                    • <strong>Cou :</strong> Rotations lentes (8 directions)<br>
+                    • <strong>Épaules :</strong> Roulements avant/arrière<br>
+                    • <strong>Dos :</strong> Chat/Vache (yoga)<br>
+                    • <strong>Hanches :</strong> Rotations bassin debout<br>
+                    • <strong>Posture de l'enfant :</strong> Relâchement total 2 min<br><br>
+                    
+                    <strong>5. POINTS D'ACUPRESSION (Shiatsu)</strong><br>
+                    • <strong>Point GV20 (sommet crâne) :</strong> Calme mental<br>
+                    • <strong>Point HT7 (pli poignet) :</strong> Anxiété<br>
+                    • <strong>Point LI4 (main) :</strong> Stress général (⚠️ interdit grossesse)<br>
+                    • <strong>Point PC6 (avant-bras) :</strong> Nausées, anxiété<br>
+                    Presser 30-60 sec avec pouce<br><br>
+                    
+                    <strong>6. CONTRACTIONS ISOMÉTRIQUES</strong><br>
+                    Poussez contre un mur/chaise sans mouvement, 10 sec. Contracte sans étirer (sécuritaire). Libère tensions profondes.<br><br>
+                    
+                    <strong>7. RESPIRATION + MOUVEMENT</strong><br>
+                    Inspir → levez bras au ciel, Expir → laissez tomber comme poupée de chiffon. Répétez 5×. Combine relâchement mental et physique.<br><br>
+                    
+                    <strong>8. BÂILLEMENT FORCÉ</strong><br>
+                    Ouvrez grand la bouche et bâillez volontairement 3-5×. Relâche mâchoires, oxygène cerveau, active nerf vague (détente).
+                </div>
+
+                <div class="music-edu" style="margin-top:15px;border-color:var(--accent)">
+                    <strong>💡 CONSEILS D'OPTIMISATION :</strong><br>
+                    ✓ <strong>Fréquence :</strong> 1× par jour (soir idéal avant sommeil)<br>
+                    ✓ <strong>Environnement :</strong> Calme, lumière tamisée, température confortable<br>
+                    ✓ <strong>Combinaison :</strong> Associez avec respiration profonde pour doubler l'effet<br>
+                    ✓ <strong>Progression :</strong> Commencez Express → évoluez vers Complet<br>
+                    ✓ <strong>Journal :</strong> Notez zones les plus tendues (pattern récurrent = cause à identifier)<br>
+                    ✓ <strong>Prévention :</strong> Micro-pauses toutes les heures (30 sec d'étirements)<br>
+                    ✓ <strong>Musique :</strong> Fond sonore relaxant amplifie résultats (fréquences 432 Hz)<br><br>
+                    
+                    <strong>🚨 Où s'accumule le stress corporel ?</strong><br>
+                    • <strong>Mâchoires/Visage :</strong> Anxiété, contrôle émotions<br>
+                    • <strong>Nuque/Épaules :</strong> Responsabilités, poids mental<br>
+                    • <strong>Dos/Lombaires :</strong> Soutien (financier, familial)<br>
+                    • <strong>Ventre/Abdos :</strong> Peurs viscérales, insécurité<br>
+                    • <strong>Hanches/Bassin :</strong> Émotions refoulées (lien psychosomatique)<br>
+                    • <strong>Jambes :</strong> Fuite, ancrage défaillant<br><br>
+                    
+                    Le corps "garde le score" (Van der Kolk) : chaque émotion non exprimée se loge dans les tissus. La relaxation musculaire est une forme de "nettoyage" émotionnel par le corps.
+                </div>
+            </div>
+        </div>
+
+        <!-- MUSIC TAB -->
+        <div class="body-tab" id="tab-music" style="display:none">
+            <div class="card">
+                <h2>🎵 Thérapie Sonore</h2>
+                
+                <div class="music-edu">
+                    <strong>🎼 Science de la musique thérapeutique :</strong><br>
+                    La musique agit sur le système limbique (émotions) et libère de la dopamine. Les fréquences spécifiques (432 Hz, binauraux) synchronisent les ondes cérébrales. La musique lente (&lt;60 BPM) ralentit le rythme cardiaque, tandis que les mélodies joyeuses boostent la sérotonine.
+                </div>
+
+                <div class="music-slot" style="background:rgba(144, 202, 249, 0.15)">
+                    <h3 style="margin:0 0 10px 0">☁️ Calme & Méditation</h3>
+                    <p style="font-size:0.9rem;color:var(--text-light)">Pour réduire l'anxiété, méditer ou dormir. Sons de nature, piano doux, fréquences 432 Hz. Ralentit les ondes cérébrales (Alpha/Theta).</p>
+                    <input type="text" class="music-input" placeholder="Ex: Spotify - Weightless (Marconi Union)" id="music-calm">
+                    <div class="music-actions">
+                        <button class="btn" style="flex:1" onclick="musicMgr.save('calm')">💾 Enregistrer</button>
+                        <button class="btn btn-outline" style="flex:1" onclick="musicMgr.play('calm')">▶ Lire</button>
+                    </div>
+                </div>
+
+                <div class="music-slot" style="background:rgba(255, 245, 157, 0.15)">
+                    <h3 style="margin:0 0 10px 0">🌞 Joie & Énergie</h3>
+                    <p style="font-size:0.9rem;color:var(--text-light)">Pour booster le moral et la motivation. Musiques rythmées, pop positive, rythmes tribaux. Augmente dopamine et énergie.</p>
+                    <input type="text" class="music-input" placeholder="Ex: YouTube - Happy Playlist" id="music-joy">
+                    <div class="music-actions">
+                        <button class="btn" style="flex:1" onclick="musicMgr.save('joy')">💾 Enregistrer</button>
+                        <button class="btn btn-outline" style="flex:1" onclick="musicMgr.play('joy')">▶ Lire</button>
+                    </div>
+                </div>
+
+                <div class="music-slot" style="background:rgba(239, 154, 154, 0.15)">
+                    <h3 style="margin:0 0 10px 0">🔥 Libération Émotionnelle</h3>
+                    <p style="font-size:0.9rem;color:var(--text-light)">Pour évacuer colère/frustration. Rock intense, percussions, bandes-son épiques. Permet catharsis émotionnelle saine.</p>
+                    <input type="text" class="music-input" placeholder="Ex: Rage Against The Machine" id="music-fire">
+                    <div class="music-actions">
+                        <button class="btn" style="flex:1" onclick="musicMgr.save('fire')">💾 Enregistrer</button>
+                        <button class="btn btn-outline" style="flex:1" onclick="musicMgr.play('fire')">▶ Lire</button>
+                    </div>
+                </div>
+
+                <div class="music-edu" style="border-color:var(--accent)">
+                    <strong>💡 Conseils d'utilisation :</strong><br>
+                    • <strong>Casque fermé</strong> pour isolation maximale<br>
+                    • <strong>15-30 min minimum</strong> pour effets durables<br>
+                    • <strong>Associez à la respiration</strong> pour doubler les bénéfices<br>
+                    • <strong>Créez des playlists contextuelles</strong> (réveil, travail, sommeil)<br>
+                    • <strong>Fréquences binaurales</strong> : Delta (sommeil), Theta (méditation), Alpha (relaxation), Beta (concentration)<br>
+                    • <strong>Nature = antidote urbain</strong> : pluie, océan, forêt réduisent le cortisol de 20-30%
+                </div>
+            </div>
+        </div>
+
+        <!-- GROUNDING TAB -->
+        <div class="body-tab" id="tab-grounding" style="display:none">
+            <div class="card">
+                <h2>⚓ Technique 5-4-3-2-1</h2>
+                
+                <div class="music-edu" style="border-color:var(--teal)">
+                    <strong>🧠 Science de l'ancrage sensoriel :</strong><br>
+                    Cette technique de grounding interrompt les boucles anxieuses en ramenant le cerveau au moment présent. Elle active le cortex préfrontal (logique) et désactive l'amygdale (alarme). Utilisée en thérapie TCC pour gérer les crises de panique et dissociation. Efficacité prouvée en 2-3 minutes.
+                </div>
+
+                <div id="ground-intro">
+                    <p style="font-size:1rem;line-height:1.6">
+                        <strong>Comment ça marche ?</strong><br>
+                        Vous allez identifier successivement :<br>
+                        • <strong>5 choses</strong> que vous VOYEZ<br>
+                        • <strong>4 choses</strong> que vous TOUCHEZ<br>
+                        • <strong>3 choses</strong> que vous ENTENDEZ<br>
+                        • <strong>2 choses</strong> que vous SENTEZ (odorat)<br>
+                        • <strong>1 chose</strong> que vous GOÛTEZ<br><br>
+                        Cette méthode ramène instantanément au présent et coupe les ruminations.
+                    </p>
+                    <button class="btn btn-teal" onclick="groundingApp.start()">🚀 Commencer l'Exercice</button>
+                </div>
+
+                <div id="ground-step" style="display:none">
+                    <div class="grounding-step">
+                        <span class="grounding-icon" id="ground-icon">👁️</span>
+                        <h2 id="ground-title">5 choses que vous VOYEZ</h2>
+                        <p style="color:var(--text-light)">Identifiez <strong id="ground-target">5</strong> éléments</p>
+                        <div id="ground-counters" style="margin:20px 0"></div>
+                        <p style="font-weight:600;color:var(--teal)" id="ground-feedback"></p>
+                    </div>
+                </div>
+
+                <div id="ground-outro" style="display:none;text-align:center">
+                    <div style="font-size:4rem;margin-bottom:10px">✅</div>
+                    <h2>Exercice Terminé !</h2>
+                    <p style="font-size:1.1rem;color:var(--text-light)">
+                        Vous êtes de retour dans le moment présent.<br>
+                        Comment vous sentez-vous ?
+                    </p>
+                    <button class="btn btn-teal" onclick="groundingApp.start()">🔄 Recommencer</button>
+                    <button class="btn btn-outline" style="margin-top:10px" onclick="router.navigate('home')">🏠 Retour Accueil</button>
+                </div>
+
+                <div class="music-edu" style="margin-top:20px;border-color:var(--purple)">
+                    <strong>🎯 Quand utiliser cette technique ?</strong><br>
+                    ✓ Crise d'anxiété ou panique<br>
+                    ✓ Dissociation ou déréalisation<br>
+                    ✓ Ruminations mentales incontrôlables<br>
+                    ✓ Avant un événement stressant<br>
+                    ✓ Insomnie liée au stress<br>
+                    ✓ Après un traumatisme (complément EMDR)<br><br>
+                    <strong>Variantes avancées :</strong><br>
+                    • <strong>Ancrage tactile</strong> : serrer un objet froid/texturé<br>
+                    • <strong>Ancrage gustatif</strong> : bonbon mentholé intense<br>
+                    • <strong>Ancrage olfactif</strong> : huile essentielle (lavande, menthe)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VUE 3: MIND (Affirmations, CBT, Journal) -->
+    <div class="view" id="view-mind">
+        <h1>🧠 Outils Mentaux</h1>
+        
+        <div class="tabs-scroll">
+            <div class="tab-chip active" onclick="mindMgr.switch('affirmations', this)">Affirmations</div>
+            <div class="tab-chip" onclick="mindMgr.switch('cbt', this)">Recadrage CBT</div>
+            <div class="tab-chip" onclick="mindMgr.switch('journal', this)">Journal</div>
+        </div>
+
+        <!-- AFFIRMATIONS TAB -->
+        <div class="mind-tab" id="tab-affirmations">
+            <div class="card">
+                <h2>✨ Affirmations Positives</h2>
+                
+                <div class="music-edu" style="border-color:var(--purple)">
+                    <strong>🧬 Neuroplasticité et affirmations :</strong><br>
+                    Répéter des affirmations positives restructure littéralement le cerveau (neuroplasticité). Elles activent le cortex préfrontal médian et réduisent l'activité de l'amygdale. Effet maximum : 3-5 min le matin + répétition quotidienne pendant 21 jours minimum. Les pensées créent de nouvelles connexions neuronales.
+                </div>
+
+                <div style="background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);color:white;padding:25px;border-radius:16px;text-align:center;margin-bottom:20px">
+                    <div style="font-size:1.2rem;font-style:italic;line-height:1.5" id="affirm-display">
+                        "Je suis capable de surmonter n'importe quel défi"
+                    </div>
+                </div>
+
+                <button class="btn btn-purple" onclick="affirmApp.newQuote()">🔄 Nouvelle Affirmation</button>
+
+                <h3 style="margin-top:30px">📚 Bibliothèque Complète</h3>
+                <div class="affirmation-list" id="affirm-list-container"></div>
+
+                <div class="music-edu" style="margin-top:20px;border-color:var(--accent)">
+                    <strong>💡 Comment maximiser l'effet ?</strong><br>
+                    • Lisez à voix haute (double encodage : auditif + visuel)<br>
+                    • Ressentez l'émotion associée (engagement limbique)<br>
+                    • Visualisez la situation concrète<br>
+                    • Répétez 3× minimum, idéalement 10×<br>
+                    • Associez à un geste d'ancrage (main sur cœur)<br>
+                    • Notez vos préférées dans un carnet<br>
+                    • Créez vos propres affirmations personnalisées
+                </div>
+            </div>
+        </div>
+
+        <!-- CBT TAB -->
+        <div class="mind-tab" id="tab-cbt" style="display:none">
+            <div class="card">
+                <h2>🔄 Recadrage Cognitif (CBT)</h2>
+                
+                <div class="music-edu" style="border-color:var(--purple)">
+                    <strong>🧠 Thérapie Cognitivo-Comportementale :</strong><br>
+                    La CBT repose sur le triangle : <strong>Pensée → Émotion → Comportement</strong>. Modifier une pensée irrationnelle change l'émotion et l'action. Les distorsions cognitives courantes : catastrophisme, pensée binaire, surgénéralisation, filtrage négatif. Efficacité prouvée pour anxiété et dépression (65-75% amélioration).
+                </div>
+
+                <h3>Étape 1 : Identifiez la pensée négative</h3>
+                <textarea class="cbt-input" id="cbt-negative" placeholder="Ex: Je vais échouer à cet examen et tout le monde va me juger..." rows="4"></textarea>
+
+                <button class="btn btn-purple" onclick="cbtApp.process()">🔍 Analyser & Recadrer</button>
+
+                <div class="cbt-result" id="cbt-result">
+                    <h3>💡 Recadrage Suggéré :</h3>
+                    <p style="font-size:1.05rem;line-height:1.6" id="cbt-output"></p>
+                    <button class="btn btn-outline" style="margin-top:15px" onclick="cbtApp.saveToJournal()">💾 Enregistrer dans le Journal</button>
+                </div>
+
+                <div class="music-edu" style="margin-top:20px;border-color:var(--teal)">
+                    <strong>🎯 Les 10 distorsions cognitives classiques :</strong><br><br>
+                    
+                    <strong>1. Pensée binaire (Tout ou Rien)</strong><br>
+                    "Si je ne suis pas parfait, je suis nul" → Erreur logique : la vie est en nuances.<br><br>
+                    
+                    <strong>2. Surgénéralisation</strong><br>
+                    "J'ai échoué une fois, j'échoue toujours" → Un événement ≠ schéma permanent.<br><br>
+                    
+                    <strong>3. Filtrage Mental (Loupe Négative)</strong><br>
+                    Ignorer 9 compliments et se focaliser sur 1 critique → Biais de confirmation négatif.<br><br>
+                    
+                    <strong>4. Disqualification du Positif</strong><br>
+                    "Si elle m'a complimenté, c'est par politesse" → Rejet des preuves contradictoires.<br><br>
+                    
+                    <strong>5. Conclusions Hâtives</strong><br>
+                    Lecture de pensées ("Il me déteste") ou voyance ("Je vais rater") sans preuves.<br><br>
+                    
+                    <strong>6. Catastrophisme</strong><br>
+                    "Un retard → je vais perdre mon job → je serai SDF" → Amplification irréaliste.<br><br>
+                    
+                    <strong>7. Raisonnement Émotionnel</strong><br>
+                    "Je me sens nul, donc je SUIS nul" → Confusion émotion/réalité.<br><br>
+                    
+                    <strong>8. Étiquetage</strong><br>
+                    "Je suis un raté" au lieu de "J'ai raté cette tâche" → Généralisation identitaire.<br><br>
+                    
+                    <strong>9. Personnalisation</strong><br>
+                    "Mon collègue est de mauvaise humeur, c'est ma faute" → Attribution causale erronée.<br><br>
+                    
+                    <strong>10. Exigences Tyranniques ("Il faut/Je dois")</strong><br>
+                    "Je DOIS être aimé de tous" → Standards impossibles générant culpabilité.
+                </div>
+
+                <div class="music-edu" style="margin-top:15px;border-color:var(--accent)">
+                    <strong>✅ Méthode ABCDE (Albert Ellis) :</strong><br>
+                    <strong>A</strong> - Activating Event (Événement déclencheur)<br>
+                    <strong>B</strong> - Belief (Croyance/Pensée automatique)<br>
+                    <strong>C</strong> - Consequence (Conséquence émotionnelle)<br>
+                    <strong>D</strong> - Dispute (Remise en question rationnelle)<br>
+                    <strong>E</strong> - Effective new belief (Nouvelle croyance efficace)<br><br>
+                    Exemple :<br>
+                    A: "Mon patron n'a pas répondu à mon email"<br>
+                    B: "Il m'en veut, je vais être viré"<br>
+                    C: Anxiété intense<br>
+                    D: "Où sont les preuves ? Il est peut-être juste occupé"<br>
+                    E: "Mon patron est débordé, je vais le relancer poliment"
+                </div>
+            </div>
+        </div>
+
+        <!-- JOURNAL TAB -->
+        <div class="mind-tab" id="tab-journal" style="display:none">
+            <div class="card">
+                <h2>📔 Journal de Gratitude & Réflexion</h2>
+                
+                <div class="music-edu" style="border-color:var(--purple)">
+                    <strong>🌟 Bienfaits scientifiques du journal :</strong><br>
+                    Écrire quotidiennement augmente le bonheur de 25% (Emmons & McCullough, 2003). Le journal de gratitude booste sérotonine et dopamine, améliore le sommeil, réduit symptômes dépressifs. L'écriture expressive (Pennebaker) traite les traumas en structurant les émotions chaotiques. 15 min/jour suffisent.
+                </div>
+
+                <textarea class="cbt-input" id="journal-input" placeholder="Écrivez ici vos pensées, gratitudes, réussites du jour..." rows="6"></textarea>
+                <button class="btn btn-purple" onclick="journalApp.add()">💾 Enregistrer l'Entrée</button>
+
+                <h3 style="margin-top:30px">📖 Historique</h3>
+                <div class="affirmation-list" id="journal-entries"></div>
+
+                <div class="music-edu" style="margin-top:20px;border-color:var(--teal)">
+                    <strong>✍️ Prompts d'écriture thérapeutique :</strong><br><br>
+                    
+                    <strong>Journal de Gratitude :</strong><br>
+                    • 3 choses pour lesquelles je suis reconnaissant aujourd'hui<br>
+                    • Une personne qui a eu un impact positif sur moi<br>
+                    • Un petit plaisir simple que j'ai savouré<br>
+                    • Une difficulté qui m'a fait grandir<br><br>
+                    
+                    <strong>Journal de Victoires :</strong><br>
+                    • Une chose que j'ai accomplie (même minime)<br>
+                    • Un moment où j'ai surmonté ma peur<br>
+                    • Une compétence que j'ai améliorée<br>
+                    • Un compliment que j'ai reçu (et accepté)<br><br>
+                    
+                    <strong>Journal Émotionnel :</strong><br>
+                    • Comment je me sens maintenant (sans jugement)<br>
+                    • Qu'est-ce qui a déclenché cette émotion ?<br>
+                    • De quoi ai-je vraiment besoin en ce moment ?<br>
+                    • Lettre à mon moi futur / mon moi passé<br><br>
+                    
+                    <strong>Journal de Vision :</strong><br>
+                    • Comment je veux me sentir demain<br>
+                    • Une intention pour la journée<br>
+                    • Un rêve que je nourris<br>
+                    • Une valeur que je veux incarner
+                </div>
+
+                <div class="music-edu" style="margin-top:15px;border-color:var(--accent)">
+                    <strong>🕐 Rituels d'écriture efficaces :</strong><br>
+                    • <strong>Matin (5 min)</strong> : Intentions + gratitudes préventives<br>
+                    • <strong>Soir (10 min)</strong> : Bilan + gratitudes rétrospectives<br>
+                    • <strong>Stream of consciousness</strong> : écrire 3 pages sans arrêt (Morning Pages - Julia Cameron)<br>
+                    • <strong>Lettre jamais envoyée</strong> : exprimer ce qu'on n'ose pas dire<br>
+                    • <strong>Dialogue interne</strong> : conversation entre Critique et Sage intérieurs
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VUE 4: TEST PSS-10 -->
+    <div class="view" id="view-test">
+        <h1>📊 Test de Stress PSS-10</h1>
+        
+        <!-- Questionnaire -->
+        <div class="card" id="test-card">
+            <div class="music-edu" style="border-color:var(--primary)">
+                <strong>📋 À propos du PSS-10 :</strong><br>
+                Le Perceived Stress Scale (Cohen et al., 1983) est l'outil scientifique de référence pour mesurer le stress perçu. Il évalue votre sentiment de contrôle et de débordement sur le dernier mois. Score : 0-13 (faible), 14-26 (modéré), 27-40 (élevé). Validé internationalement, utilisé en recherche clinique.
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="test-progress" style="width:0"></div>
+            </div>
+
+            <h2 id="test-q">Question...</h2>
+            <p style="color:var(--text-light);margin-bottom:20px">Au cours du dernier mois...</p>
+
+            <div id="test-opts"></div>
+
+            <div style="display:flex;gap:10px;margin-top:20px">
+                <button class="btn btn-outline" id="test-prev" style="visibility:hidden">← Précédent</button>
+                <button class="btn" id="test-next">Suivant →</button>
+            </div>
+        </div>
+
+        <!-- Résultat du dernier test -->
+        <div class="card" id="test-result-card" style="display:none">
+            <h2>📈 Votre Résultat</h2>
+            
+            <div style="text-align:center;padding:30px;background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);border-radius:16px;color:white;margin-bottom:20px">
+                <div style="font-size:4rem;margin-bottom:10px" id="result-emoji">😊</div>
+                <div style="font-size:3rem;font-weight:800;margin-bottom:10px" id="result-score">0/40</div>
+                <div style="font-size:1.3rem;font-weight:600" id="result-level">Stress Faible</div>
+                <div style="font-size:0.9rem;margin-top:10px;opacity:0.9" id="result-date">Date</div>
+            </div>
+
+            <div id="result-interpretation" class="music-edu" style="border-color:var(--relax)">
+                <!-- Interprétation dynamique -->
+            </div>
+
+            <button class="btn" onclick="TestApp.restart()">🔄 Refaire le Test</button>
+        </div>
+
+        <!-- Historique -->
+        <div class="card" id="test-history-card" style="display:none">
+            <h2>📚 Historique de vos Tests</h2>
+            <div id="test-history-list"></div>
+        </div>
+
+        <!-- Guide d'interprétation -->
+        <div class="card">
+            <h3>🎯 Guide d'Interprétation des Scores</h3>
+            <div class="music-edu" style="border-color:var(--relax)">
+                <strong>0-13 points : Stress Faible ✅</strong><br>
+                Vous gérez bien les défis quotidiens. Continuez vos stratégies actuelles et pratiquez la prévention (respiration, sport, sommeil).<br><br>
+                
+                <strong>14-26 points : Stress Modéré ⚠️</strong><br>
+                Niveau courant mais attention aux signaux. Intégrez des pauses régulières, délégation, et techniques de cette app quotidiennement.<br><br>
+                
+                <strong>27-40 points : Stress Élevé 🚨</strong><br>
+                Votre santé mentale/physique est à risque. Consultez un professionnel (psychologue, médecin). Utilisez cette app + réduisez surcharges + dormez ≥7h.<br><br>
+                
+                <strong>⚡ Facteurs aggravants :</strong><br>
+                Manque de sommeil, sédentarité, isolation sociale, perfectionnisme, absence de limites.<br><br>
+                
+                <strong>🛡️ Facteurs protecteurs :</strong><br>
+                Soutien social, activité physique, sommeil qualité, loisirs créatifs, sens de la vie.
+            </div>
+        </div>
+
+        <!-- Recommandations personnalisées -->
+        <div class="card" id="test-recommendations-card" style="display:none">
+            <h3>💡 Recommandations Personnalisées</h3>
+            <div id="test-recommendations" class="music-edu" style="border-color:var(--accent)">
+                <!-- Recommandations dynamiques selon le score -->
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- NAVIGATION BOTTOM -->
+<div class="bottom-nav">
+    <div class="nav-item active" onclick="router.navigate('home')">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        Accueil
+    </div>
+    <div class="nav-item" onclick="router.navigate('body')">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        Corps
+    </div>
+    <div class="nav-item" onclick="router.navigate('mind')">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        Mental
+    </div>
+    <div class="nav-item" onclick="router.navigate('test')">
+        <svg viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+        Test
+    </div>
+</div>
+
+<script>
+    // --- DATA STORE ---
+    const Store = {
+        get: (k) => JSON.parse(localStorage.getItem(k) || '[]'),
+        set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+        push: (k, v) => { const d = Store.get(k); d.push(v); Store.set(k, d); }
+    };
+
+    // --- DATABASE ENRICHIE ---
+    const DB = {
+        quotes: [
+            "La sérénité ne vient pas de l'absence de tempêtes, mais de la paix au cœur de la tempête.",
+            "Vous ne pouvez pas contrôler les vagues, mais vous pouvez apprendre à surfer.",
+            "Le calme est un superpouvoir.",
+            "Entre stimulus et réponse, il y a un espace. Dans cet espace réside notre pouvoir de choisir.",
+            "Votre esprit est un jardin. Vos pensées sont les graines. Vous pouvez cultiver des fleurs ou des mauvaises herbes.",
+            "La paix commence par un sourire. - Mère Teresa",
+            "Dans la vie, rien n'est à craindre, tout est à comprendre. - Marie Curie",
+            "Le courage n'est pas l'absence de peur, mais la capacité d'agir malgré la peur.",
+            "Hier est derrière, demain est un mystère, aujourd'hui est un cadeau. C'est pourquoi on l'appelle le présent.",
+            "Vous êtes le ciel. Tout le reste n'est que météo. - Pema Chödrön"
+        ],
+        
+        affirmations: [
+            "Je suis capable de surmonter n'importe quel défi.",
+            "Mes pensées ne me définissent pas, je peux les observer sans jugement.",
+            "Je mérite la paix, le bonheur et l'amour.",
+            "Chaque respiration profonde m'apporte calme et clarté.",
+            "Je choisis de lâcher prise sur ce que je ne peux pas contrôler.",
+            "Je suis reconnaissant pour ce moment présent.",
+            "Ma valeur ne dépend pas de ma productivité.",
+            "Je m'autorise à ressentir mes émotions sans en avoir peur.",
+            "Je grandis à travers mes difficultés.",
+            "Je suis assez, exactement tel que je suis.",
+            "Mes erreurs sont des opportunités d'apprentissage.",
+            "Je cultive la compassion envers moi-même.",
+            "Chaque jour est une nouvelle chance de recommencer.",
+            "Je fais de mon mieux, et c'est suffisant.",
+            "Je nourris mon corps, mon esprit et mon âme avec bienveillance.",
+            "Je suis l'architecte de ma vie, je bâtis ses fondations.",
+            "Mes limites sont saines et nécessaires.",
+            "Je choisis la gratitude plutôt que la plainte.",
+            "Je mérite de me reposer sans culpabilité.",
+            "Ma vulnérabilité est une force, pas une faiblesse.",
+            "Je transforme l'anxiété en action constructive.",
+            "Je suis en sécurité dans le moment présent.",
+            "Mon passé ne détermine pas mon futur.",
+            "Je célèbre mes petites victoires quotidiennes.",
+            "Je suis connecté à une force plus grande que mes peurs.",
+            "Chaque obstacle est une invitation à évoluer.",
+            "Je respire la confiance, j'expire le doute.",
+            "Ma santé mentale est ma priorité.",
+            "Je remplace le 'je dois' par le 'je choisis'.",
+            "Je suis patient avec moi-même dans mon processus de guérison.",
+            "Mes émotions sont des messagers, pas des tyrans.",
+            "Je libère ce qui ne me sert plus.",
+            "Je suis digne d'amour inconditionnel.",
+            "Chaque fin est un nouveau commencement déguisé.",
+            "Je fais confiance au timing de ma vie.",
+            "Ma présence compte, même quand je ne 'fais' rien.",
+            "Je suis résilient, adaptable et fort.",
+            "Le repos n'est pas un luxe, c'est une nécessité.",
+            "Je m'entoure de personnes qui m'élèvent.",
+            "Mes pensées créent ma réalité, je choisis la lumière.",
+            "Je suis reconnaissant pour les leçons cachées dans les défis.",
+            "Mon intuition me guide vers ce qui est juste pour moi.",
+            "Je pardonne à mon passé et j'embrasse mon présent.",
+            "Chaque respiration est un cadeau de la vie.",
+            "Je cultive la joie dans les petites choses.",
+            "Ma paix intérieure ne dépend pas des circonstances extérieures.",
+            "Je suis l'énergie que j'attire.",
+            "Mes rêves sont valides et réalisables.",
+            "Je choisis le courage plutôt que le confort.",
+            "Chaque jour, je deviens une meilleure version de moi-même."
+        ],
+        
+        breathPatterns: [
+            { name: "Cohérence Cardiaque (5-5)", in: 5000, hold: 0, out: 5000, pause: 0, color: "#90CAF9" },
+            { name: "Box Breathing (4-4-4-4)", in: 4000, hold: 4000, out: 4000, pause: 4000, color: "#4A90E2" },
+            { name: "4-7-8 (Sommeil)", in: 4000, hold: 7000, out: 8000, pause: 0, color: "#9575CD" },
+            { name: "Triangle (3-3-3)", in: 3000, hold: 3000, out: 3000, pause: 0, color: "#4DB6AC" },
+            { name: "Respiration Profonde (6-8)", in: 6000, hold: 0, out: 8000, pause: 0, color: "#66BB6A" },
+            { name: "Relaxation Express (2-4)", in: 2000, hold: 0, out: 4000, pause: 0, color: "#FF8A65" }
+        ],
+
+        cbtReframes: [
+            "Est-ce un fait absolu ou une interprétation personnelle ?",
+            "Que diriez-vous à un ami confronté à cette même pensée ?",
+            "Quelle est la preuve concrète que cette pensée est vraie ?",
+            "Cette situation sera-t-elle aussi importante dans 5 ans ?",
+            "Y a-t-il une autre façon de voir cette situation ?",
+            "Quelle est la pire chose qui pourrait arriver ? Et si cela arrivait, comment pourriez-vous y faire face ?",
+            "Confondez-vous une possibilité avec une probabilité ?",
+            "Il y a une différence entre 'faire une erreur' et 'être une erreur'.",
+            "Vos émotions sont valides, mais sont-elles basées sur des faits ?",
+            "Utilisez-vous des mots absolus comme 'toujours', 'jamais', 'tout le monde' ?",
+            "Que contrôlez-vous vraiment dans cette situation ?",
+            "Cette pensée vous aide-t-elle ou vous nuit-elle ?",
+            "Pouvez-vous transformer 'Je dois' en 'Je choisis' ou 'Je préfère' ?",
+            "Êtes-vous en train de lire dans les pensées des autres sans preuves ?",
+            "Quelle action concrète pourriez-vous entreprendre au lieu de ruminer ?",
+            "Cette pensée vient-elle de votre critique intérieur ou de votre sage intérieur ?",
+            "Quel pourcentage de vos inquiétudes passées se sont réellement produites ?",
+            "Pouvez-vous séparer le problème réel de votre catastrophisme ?",
+            "Y a-t-il un biais de négativité dans votre perception ?",
+            "Que feriez-vous si vous étiez certain de réussir ?",
+            "Cette pensée est-elle utile pour atteindre vos objectifs ?",
+            "Confondez-vous vos sentiments avec la réalité objective ?",
+            "Pouvez-vous reformuler cette pensée de manière plus équilibrée ?",
+            "Quel est le scénario le plus réaliste (ni catastrophe ni idéal) ?",
+            "Cette pensée reflète-t-elle votre valeur en tant que personne ou simplement un comportement ponctuel ?"
+        ]
+    };
+
+    // --- ROUTER ---
+    const router = {
+        navigate: (page) => {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(`view-${page}`).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            if(page==='home') document.querySelectorAll('.nav-item')[0].classList.add('active');
+            if(page==='body') document.querySelectorAll('.nav-item')[1].classList.add('active');
+            if(page==='mind') document.querySelectorAll('.nav-item')[2].classList.add('active');
+            if(page==='test') document.querySelectorAll('.nav-item')[3].classList.add('active');
+        }
+    };
+
+    // --- HOME MODULE ---
+    const Home = {
+        init: () => {
+            const q = DB.quotes[Math.floor(Math.random() * DB.quotes.length)];
+            document.getElementById('daily-quote').textContent = q;
+            Home.updateDashboard();
+        },
+        
+        updateDashboard: () => {
+            const history = Store.get('history') || [];
+            
+            if(history.length === 0) {
+                document.getElementById('mood-emoji').textContent = '😊';
+                document.getElementById('stress-level').textContent = 'Non évalué';
+                document.getElementById('last-score').textContent = '--';
+                document.getElementById('last-date').textContent = 'Aucun test';
+                return;
+            }
+            
+            const lastTest = history[history.length - 1];
+            const info = TestApp.getStressInfo(lastTest.score);
+            
+            document.getElementById('mood-emoji').textContent = info.emoji;
+            document.getElementById('stress-level').textContent = info.level.replace(/[✅⚠️🚨]/g, '').trim();
+            document.getElementById('last-score').textContent = lastTest.score + '/40';
+            document.getElementById('last-date').textContent = lastTest.date;
+            
+            // Changer la couleur du score selon le niveau
+            const scoreEl = document.getElementById('last-score');
+            if(lastTest.score <= 13) scoreEl.style.color = 'var(--relax)';
+            else if(lastTest.score <= 26) scoreEl.style.color = '#FF9800';
+            else scoreEl.style.color = 'var(--tension)';
+        }
+    };
+
+    // --- BODY TOOLS MANAGER ---
+    const bodyMgr = {
+        switch: (tab, el) => {
+            document.querySelectorAll('.body-tab').forEach(t => t.style.display = 'none');
+            document.getElementById('tab-' + tab).style.display = 'block';
+            if(el) {
+                el.parentElement.querySelectorAll('.tab-chip').forEach(c => c.classList.remove('active'));
+                el.classList.add('active');
+            }
+        }
+    };
+
+    // --- BREATHING APP ---
+    const breathApp = {
+        active: false,
+        timer: null,
+        cycle: null,
+        phase: 0,
+        pattern: null,
+        
+        toggle: () => {
+            if(breathApp.active) { breathApp.stop(); } 
+            else { breathApp.start(); }
+        },
+        
+        start: () => {
+            breathApp.active = true;
+            const idx = parseInt(document.getElementById('breathing-select').value);
+            breathApp.pattern = DB.breathPatterns[idx];
+            breathApp.phase = 0;
+            document.getElementById('breath-btn').textContent = "⏸ Pause";
+            breathApp.runCycle();
+        },
+        
+        stop: () => {
+            breathApp.active = false;
+            clearTimeout(breathApp.timer);
+            document.getElementById('breath-btn').textContent = "▶ Commencer";
+            document.getElementById('breath-circle').style.background = "var(--secondary)";
+            document.getElementById('breath-circle').style.transform = "scale(1)";
+        },
+        
+        runCycle: () => {
+            if(!breathApp.active) return;
+            
+            const p = breathApp.pattern;
+            const phases = [
+                { text: "INSPIREZ", duration: p.in, scale: 1.3, color: p.color },
+                { text: "RETENEZ", duration: p.hold, scale: 1.3, color: p.color },
+                { text: "EXPIREZ", duration: p.out, scale: 0.8, color: "#B0BEC5" },
+                { text: "PAUSE", duration: p.pause, scale: 0.8, color: "#B0BEC5" }
+            ].filter(ph => ph.duration > 0);
+            
+            const current = phases[breathApp.phase % phases.length];
+            
+            const circle = document.getElementById('breath-circle');
+            circle.textContent = current.text;
+            circle.style.background = current.color;
+            circle.style.transform = `scale(${current.scale})`;
+            
+            breathApp.timer = setTimeout(() => {
+                breathApp.phase++;
+                breathApp.runCycle();
+            }, current.duration);
+        }
+    };
+
+    // --- MUSIC MANAGER ---
+    const musicMgr = {
+        save: (type) => {
+            const val = document.getElementById(`music-${type}`).value;
+            if(val) {
+                Store.set(`music-${type}`, val);
+                alert(`💾 ${type.toUpperCase()} sauvegardé !`);
+            }
+        },
+        play: (type) => {
+            const url = Store.get(`music-${type}`) || document.getElementById(`music-${type}`).value;
+            if(url && url.length > 0 && typeof url === 'string') {
+                window.open(url, '_blank');
+            } else {
+                alert("⚠️ Entrez d'abord un lien ou enregistrez-en un.");
+            }
+        }
+    };
+
+    // --- GROUNDING APP (5-4-3-2-1) ---
+    const groundingApp = {
+        steps: [
+            { n: 5, t: "choses que vous VOYEZ", i: "👁️" },
+            { n: 4, t: "choses que vous TOUCHEZ", i: "✋" },
+            { n: 3, t: "choses que vous ENTENDEZ", i: "👂" },
+            { n: 2, t: "choses que vous SENTEZ (odorat)", i: "👃" },
+            { n: 1, t: "chose que vous GOÛTEZ", i: "👅" }
+        ],
+        curr: 0,
+        count: 0,
+        start: () => {
+            groundingApp.curr = 0;
+            document.getElementById('ground-intro').style.display = 'none';
+            document.getElementById('ground-step').style.display = 'block';
+            groundingApp.loadStep();
+        },
+        loadStep: () => {
+            const s = groundingApp.steps[groundingApp.curr];
+            groundingApp.count = 0;
+            
+            document.getElementById('ground-icon').textContent = s.i;
+            document.getElementById('ground-title').textContent = `${s.n} ${s.t}`;
+            document.getElementById('ground-target').textContent = s.n;
+            document.getElementById('ground-feedback').textContent = "";
+            
+            const div = document.getElementById('ground-counters'); 
+            div.innerHTML = '';
+            for(let i = 1; i <= s.n; i++) {
+                const b = document.createElement('button');
+                b.className = 'counter-btn'; 
+                b.textContent = i;
+                b.onclick = () => {
+                    if(b.classList.contains('done')) return;
+                    b.classList.add('done');
+                    groundingApp.count++;
+                    if(groundingApp.count === s.n) {
+                        document.getElementById('ground-feedback').textContent = "✅ Bien joué !";
+                        setTimeout(groundingApp.next, 1000);
+                    }
+                };
+                div.appendChild(b);
+            }
+        },
+        next: () => {
+            groundingApp.curr++;
+            if(groundingApp.curr < groundingApp.steps.length) {
+                groundingApp.loadStep();
+            } else {
+                document.getElementById('ground-step').style.display = 'none';
+                document.getElementById('ground-outro').style.display = 'block';
+            }
+        }
+    };
+
+    // --- MUSCLE RELAXATION APP (JACOBSON) ---
+    const muscleApp = {
+        programs: {
+            full: [
+                { icon: "✊", name: "Mains", instruction: "Serrez les poings aussi fort que possible, comme si vous pressiez une éponge. Sentez la tension dans les doigts, paumes et avant-bras." },
+                { icon: "💪", name: "Biceps", instruction: "Pliez les bras et contractez vos biceps au maximum, comme pour montrer vos muscles. Sentez la force dans vos bras." },
+                { icon: "🤷", name: "Épaules", instruction: "Haussez les épaules vers vos oreilles le plus haut possible. Sentez la tension dans les trapèzes et la nuque." },
+                { icon: "🤨", name: "Front", instruction: "Levez les sourcils très haut et plissez le front au maximum. Sentez la tension dans tout le front et le cuir chevelu." },
+                { icon: "😣", name: "Yeux", instruction: "Fermez les yeux aussi fort que possible, comme si vous vous protégiez du soleil. Sentez la tension autour des orbites." },
+                { icon: "😬", name: "Mâchoires", instruction: "Serrez les dents et contractez les mâchoires. Sentez la tension dans les muscles masticateurs et les tempes." },
+                { icon: "👅", name: "Langue & Gorge", instruction: "Pressez votre langue contre votre palais avec force. Sentez la tension dans la langue, la gorge et sous le menton." },
+                { icon: "🦒", name: "Nuque", instruction: "Poussez votre menton vers votre poitrine en résistant avec la nuque. Sentez la tension à l'arrière du cou." },
+                { icon: "🏹", name: "Dos", instruction: "Arquez votre dos comme si vous vouliez rapprocher vos omoplates. Sentez la tension dans le haut et le milieu du dos." },
+                { icon: "🤰", name: "Abdomen", instruction: "Rentrez votre ventre au maximum, comme si vous vouliez toucher votre colonne vertébrale. Contractez tous les abdominaux." },
+                { icon: "🍑", name: "Fessiers & Cuisses", instruction: "Serrez les fesses et tendez les jambes. Contractez cuisses et mollets. Sentez toute la chaîne musculaire des jambes." },
+                { icon: "🦶", name: "Pieds", instruction: "Recroquevillez vos orteils vers le bas et contractez la voûte plantaire. Sentez la tension dans les pieds et les mollets." }
+            ],
+            quick: [
+                { icon: "✊", name: "Mains", instruction: "Serrez les poings aussi fort que possible. Sentez la tension dans les doigts et les avant-bras." },
+                { icon: "🤷", name: "Épaules", instruction: "Haussez les épaules vers vos oreilles le plus haut possible. Sentez toute la tension dans les trapèzes." },
+                { icon: "😬", name: "Visage", instruction: "Plissez tout votre visage : front, yeux, nez, bouche. Faites une grimace intense. Sentez toutes les tensions faciales." },
+                { icon: "🤰", name: "Tronc", instruction: "Contractez abdomen, dos et fesses simultanément. Sentez toute la ceinture centrale se durcir." }
+            ],
+            face: [
+                { icon: "🤨", name: "Front", instruction: "Levez les sourcils très haut et plissez le front au maximum." },
+                { icon: "😣", name: "Yeux", instruction: "Fermez les yeux aussi fort que possible." },
+                { icon: "👃", name: "Nez", instruction: "Plissez le nez comme si vous sentiez une mauvaise odeur." },
+                { icon: "😬", name: "Mâchoires", instruction: "Serrez les dents avec force. Contractez les muscles masticateurs." },
+                { icon: "👅", name: "Langue", instruction: "Pressez votre langue contre votre palais avec force." }
+            ],
+            shoulders: [
+                { icon: "🤷", name: "Trapèzes", instruction: "Haussez les épaules vers vos oreilles le plus haut possible." },
+                { icon: "🦒", name: "Nuque", instruction: "Poussez votre menton vers votre poitrine en résistant avec la nuque." },
+                { icon: "💪", name: "Épaules", instruction: "Ramenez vos épaules vers l'arrière comme pour rapprocher vos omoplates." },
+                { icon: "🏹", name: "Haut du dos", instruction: "Arquez le haut de votre dos et contractez les muscles entre les omoplates." }
+            ],
+            hands: [
+                { icon: "✊", name: "Poings", instruction: "Serrez les poings aussi fort que possible, comme si vous pressiez une éponge." },
+                { icon: "🖐️", name: "Doigts écartés", instruction: "Écartez les doigts au maximum et tendez-les vers l'arrière." },
+                { icon: "💪", name: "Avant-bras", instruction: "Pliez le poignet vers vous et contractez les avant-bras." },
+                { icon: "🤲", name: "Mains ouvertes", instruction: "Ouvrez grand les mains et écartez tous les doigts en tension." }
+            ],
+            legs: [
+                { icon: "🦵", name: "Cuisses", instruction: "Tendez vos jambes et contractez vos cuisses au maximum." },
+                { icon: "🍑", name: "Fessiers", instruction: "Serrez vos fesses comme si vous reteniez quelque chose." },
+                { icon: "🦿", name: "Mollets", instruction: "Pointez vos orteils vers le bas et contractez vos mollets." },
+                { icon: "🦶", name: "Pieds", instruction: "Recroquevillez vos orteils vers le bas et contractez la voûte plantaire." }
+            ]
+        },
+        currentProgram: [],
+        currentStep: 0,
+        timer: null,
+        phase: 'contract',
+        countdown: 0,
+        
+        loadProgram: () => {
+            const select = document.getElementById('muscle-select');
+            const programName = select.value;
+            muscleApp.currentProgram = muscleApp.programs[programName];
+        },
+        
+        start: () => {
+            muscleApp.loadProgram();
+            muscleApp.currentStep = 0;
+            document.getElementById('muscle-intro').style.display = 'none';
+            document.getElementById('muscle-exercise').style.display = 'block';
+            document.getElementById('muscle-complete').style.display = 'none';
+            muscleApp.runStep();
+        },
+        
+        runStep: () => {
+            if(muscleApp.currentStep >= muscleApp.currentProgram.length) {
+                muscleApp.complete();
+                return;
+            }
+            
+            const step = muscleApp.currentProgram[muscleApp.currentStep];
+            document.getElementById('muscle-icon').textContent = step.icon;
+            document.getElementById('muscle-title').textContent = step.name;
+            document.getElementById('muscle-instruction').textContent = step.instruction;
+            document.getElementById('muscle-progress').textContent = `Étape ${muscleApp.currentStep + 1}/${muscleApp.currentProgram.length}`;
+            
+            muscleApp.phase = 'contract';
+            muscleApp.countdown = 7;
+            muscleApp.updateTimer();
+        },
+        
+        updateTimer: () => {
+            document.getElementById('muscle-timer').textContent = muscleApp.countdown;
+            
+            if(muscleApp.phase === 'contract') {
+                document.getElementById('muscle-phase').textContent = '💪 CONTRACTEZ';
+                document.getElementById('muscle-phase').style.color = 'var(--tension)';
+            } else {
+                document.getElementById('muscle-phase').textContent = '😌 RELÂCHEZ';
+                document.getElementById('muscle-phase').style.color = 'var(--relax)';
+            }
+            
+            if(muscleApp.countdown > 0) {
+                muscleApp.countdown--;
+                muscleApp.timer = setTimeout(muscleApp.updateTimer, 1000);
+            } else {
+                if(muscleApp.phase === 'contract') {
+                    muscleApp.phase = 'relax';
+                    muscleApp.countdown = 15;
+                    muscleApp.updateTimer();
+                } else {
+                    muscleApp.currentStep++;
+                    setTimeout(muscleApp.runStep, 1000);
+                }
+            }
+        },
+        
+        skip: () => {
+            clearTimeout(muscleApp.timer);
+            muscleApp.currentStep++;
+            muscleApp.runStep();
+        },
+        
+        complete: () => {
+            clearTimeout(muscleApp.timer);
+            document.getElementById('muscle-exercise').style.display = 'none';
+            document.getElementById('muscle-complete').style.display = 'block';
+        },
+        
+        reset: () => {
+            document.getElementById('muscle-complete').style.display = 'none';
+            document.getElementById('muscle-intro').style.display = 'block';
+        }
+    };
+
+    // --- MIND TOOLS MANAGER ---
+    const mindMgr = {
+        switch: (tab, el) => {
+            document.querySelectorAll('.mind-tab').forEach(t => t.style.display = 'none');
+            document.getElementById('tab-' + tab).style.display = 'block';
+            if(el) {
+                el.parentElement.querySelectorAll('.tab-chip').forEach(c => c.classList.remove('active'));
+                el.classList.add('active');
+            }
+        }
+    };
+
+    // --- AFFIRMATION APP ---
+    const affirmApp = {
+        newQuote: () => {
+            const r = DB.affirmations[Math.floor(Math.random() * DB.affirmations.length)];
+            document.getElementById('affirm-display').textContent = `"${r}"`;
+        },
+        renderList: () => {
+            const div = document.getElementById('affirm-list-container');
+            div.innerHTML = DB.affirmations.map(a => `<div class="affirmation-item">${a}</div>`).join('');
+        }
+    };
+
+    // --- CBT APP (Cognitive Reframing) ---
+    const cbtApp = {
+        process: () => {
+            const input = document.getElementById('cbt-negative').value;
+            if(!input) return alert("⚠️ Écrivez une pensée d'abord.");
+            
+            const reframe = DB.cbtReframes[Math.floor(Math.random() * DB.cbtReframes.length)];
+            document.getElementById('cbt-output').textContent = reframe;
+            document.getElementById('cbt-result').style.display = 'block';
+        },
+        saveToJournal: () => {
+            const neg = document.getElementById('cbt-negative').value;
+            const res = document.getElementById('cbt-output').textContent;
+            Store.push('journal', {
+                date: new Date().toLocaleString(), 
+                text: `🔄 RECADRAGE CBT:\n\n❌ Pensée: ${neg}\n\n💡 Question: ${res}`
+            });
+            alert("💾 Enregistré dans le journal !");
+            document.getElementById('cbt-negative').value = "";
+            document.getElementById('cbt-result').style.display = 'none';
+        }
+    };
+
+    // --- JOURNAL ---
+    const journalApp = {
+        add: () => {
+            const t = document.getElementById('journal-input').value;
+            if(t) { 
+                Store.push('journal', {
+                    date: new Date().toLocaleDateString(), 
+                    text: t
+                }); 
+                journalApp.render(); 
+                document.getElementById('journal-input').value = ''; 
+            }
+        },
+        render: () => {
+            const d = document.getElementById('journal-entries'); 
+            d.innerHTML = '';
+            const entries = Store.get('journal') || [];
+            if(entries.length === 0) {
+                d.innerHTML = '<p style="text-align:center;color:var(--text-light)">Aucune entrée pour le moment. Commencez à écrire !</p>';
+            } else {
+                entries.reverse().forEach(e => {
+                    d.innerHTML += `<div class="affirmation-item" style="border-color:var(--accent)">
+                        <small style="color:var(--text-light)">${e.date}</small><br>
+                        <div style="margin-top:8px;white-space:pre-wrap">${e.text}</div>
+                    </div>`;
+                });
+            }
+        }
+    };
+
+    // --- TEST APP (PSS-10) ---
+    const TestApp = {
+        qs: [
+            { t: "Avez-vous été dérangé par un événement inattendu ?", r: 0 },
+            { t: "Impression de ne pas contrôler les choses importantes ?", r: 0 },
+            { t: "Senti nerveux ou stressé ?", r: 0 },
+            { t: "Confiant dans votre capacité à gérer vos problèmes ?", r: 1 },
+            { t: "Senti que les choses allaient comme vous vouliez ?", r: 1 },
+            { t: "Pensé ne pas pouvoir assumer toutes vos tâches ?", r: 0 },
+            { t: "Pu contrôler votre énervement ?", r: 1 },
+            { t: "Senti que vous dominiez la situation ?", r: 1 },
+            { t: "Fâché pour des choses hors de contrôle ?", r: 0 },
+            { t: "Difficultés s'accumulaient trop haut ?", r: 0 }
+        ],
+        curr: 0, 
+        ans: [],
+        
+        init: () => {
+            TestApp.curr = 0; 
+            TestApp.ans = []; 
+            TestApp.render();
+            document.getElementById('test-prev').style.visibility = 'hidden';
+            document.getElementById('test-next').textContent = "Suivant →";
+            document.getElementById('test-card').style.display = 'block';
+            document.getElementById('test-result-card').style.display = 'none';
+            TestApp.updateHistory();
+        },
+        
+        render: () => {
+            const q = TestApp.qs[TestApp.curr];
+            document.getElementById('test-q').textContent = (TestApp.curr + 1) + ". " + q.t;
+            document.getElementById('test-progress').style.width = ((TestApp.curr) / 10 * 100) + '%';
+            
+            const div = document.getElementById('test-opts'); 
+            div.innerHTML = '';
+            ["Jamais (0)", "Presque jamais (1)", "Parfois (2)", "Souvent (3)", "Très souvent (4)"].forEach((l, v) => {
+                const b = document.createElement('div'); 
+                b.className = 'radio-label';
+                if(TestApp.ans[TestApp.curr] === v) b.classList.add('selected');
+                b.textContent = l;
+                b.onclick = () => { 
+                    TestApp.ans[TestApp.curr] = v; 
+                    TestApp.render(); 
+                };
+                div.appendChild(b);
+            });
+        },
+        
+        next: () => {
+            if(TestApp.ans[TestApp.curr] === undefined) return alert("⚠️ Sélectionnez une option");
+            
+            if(TestApp.curr < 9) {
+                TestApp.curr++; 
+                TestApp.render();
+                document.getElementById('test-prev').style.visibility = 'visible';
+                if(TestApp.curr === 9) document.getElementById('test-next').textContent = "Terminer ✅";
+            } else {
+                let s = 0; 
+                TestApp.ans.forEach((v, i) => s += TestApp.qs[i].r ? (4 - v) : v);
+                
+                const result = {
+                    date: new Date().toLocaleDateString('fr-FR'),
+                    score: s,
+                    timestamp: Date.now()
+                };
+                
+                Store.push('history', result);
+                TestApp.showResult(result);
+                TestApp.updateHistory();
+                Home.updateDashboard();
+            }
+        },
+        
+        prev: () => { 
+            if(TestApp.curr > 0) { 
+                TestApp.curr--; 
+                TestApp.render(); 
+                if(TestApp.curr === 0) document.getElementById('test-prev').style.visibility = 'hidden'; 
+                document.getElementById('test-next').textContent = "Suivant →";
+            } 
+        },
+
+        getStressInfo: (score) => {
+            if(score <= 13) {
+                return {
+                    level: "Stress Faible ✅",
+                    emoji: "😊",
+                    color: "var(--relax)",
+                    interpretation: `<strong>Excellente nouvelle !</strong> Votre score de ${score}/40 indique un niveau de stress faible. Vous gérez bien les défis quotidiens et maintenez un bon équilibre mental.<br><br>
+                    <strong>🎯 Conseils pour maintenir cet état :</strong><br>
+                    • Continuez vos stratégies actuelles (elles fonctionnent !)<br>
+                    • Pratiquez la prévention : 10 min de respiration/jour<br>
+                    • Gardez une hygiène de sommeil régulière (7-9h)<br>
+                    • Restez actif physiquement (30 min/jour)<br>
+                    • Cultivez vos relations sociales positives<br>
+                    • Utilisez cette app en maintenance préventive`,
+                    recommendations: `<strong>🌟 Programme de Prévention :</strong><br>
+                    • <strong>Quotidien :</strong> 5 min de cohérence cardiaque le matin<br>
+                    • <strong>3×/semaine :</strong> Activité physique agréable<br>
+                    • <strong>Hebdo :</strong> Journal de gratitude (3 entrées minimum)<br>
+                    • <strong>Au besoin :</strong> Techniques d'ancrage si stress ponctuel<br><br>
+                    Votre résilience est bonne, restez vigilant aux signaux précoces !`
+                };
+            } else if(score <= 26) {
+                return {
+                    level: "Stress Modéré ⚠️",
+                    emoji: "😐",
+                    color: "#FF9800",
+                    interpretation: `<strong>Attention :</strong> Votre score de ${score}/40 indique un niveau de stress modéré. C'est courant dans nos vies modernes, mais des ajustements sont nécessaires pour éviter l'épuisement.<br><br>
+                    <strong>⚠️ Signaux à surveiller :</strong><br>
+                    • Fatigue persistante malgré le repos<br>
+                    • Irritabilité accrue<br>
+                    • Difficultés de concentration<br>
+                    • Troubles du sommeil<br>
+                    • Tensions musculaires chroniques<br><br>
+                    <strong>🎯 Plan d'action immédiat :</strong><br>
+                    • Identifiez vos 3 sources principales de stress<br>
+                    • Apprenez à dire NON (limites saines)<br>
+                    • Intégrez 15 min de techniques anti-stress/jour<br>
+                    • Déléguez ce qui peut l'être<br>
+                    • Consultez un professionnel si aggravation`,
+                    recommendations: `<strong>💪 Programme Intensif :</strong><br>
+                    • <strong>Matin :</strong> 10 min cohérence cardiaque + affirmations<br>
+                    • <strong>Midi :</strong> Pause déjeuner VRAIE (sans écran)<br>
+                    • <strong>Après-midi :</strong> Micro-pause 5 min (étirements/respiration)<br>
+                    • <strong>Soir :</strong> Relaxation musculaire Jacobson 15 min<br>
+                    • <strong>Avant sommeil :</strong> Technique 4-7-8 (endormissement)<br>
+                    • <strong>Weekend :</strong> Activité ressourçante (nature, créativité, amis)<br><br>
+                    <strong>🚨 Si pas d'amélioration en 2-3 semaines → consultez</strong>`
+                };
+            } else {
+                return {
+                    level: "Stress Élevé 🚨",
+                    emoji: "😰",
+                    color: "var(--tension)",
+                    interpretation: `<strong>ALERTE :</strong> Votre score de ${score}/40 indique un niveau de stress élevé. Votre santé mentale et physique sont à risque. Il est URGENT d'agir.<br><br>
+                    <strong>🚨 Risques associés :</strong><br>
+                    • Burnout / Épuisement professionnel<br>
+                    • Troubles anxieux / Dépression<br>
+                    • Maladies cardiovasculaires<br>
+                    • Système immunitaire affaibli<br>
+                    • Troubles digestifs chroniques<br>
+                    • Insomnie / Fatigue chronique<br><br>
+                    <strong>⚡ ACTIONS IMMÉDIATES :</strong><br>
+                    • <strong>Consultez un professionnel de santé MAINTENANT</strong> (psychologue, médecin)<br>
+                    • Envisagez un arrêt de travail si nécessaire<br>
+                    • Réduisez DRASTIQUEMENT vos engagements<br>
+                    • Activez votre réseau de soutien (famille, amis)<br>
+                    • Utilisez cette app 2-3×/jour minimum`,
+                    recommendations: `<strong>🆘 Programme d'Urgence :</strong><br>
+                    • <strong>PRIORITÉ ABSOLUE :</strong> Consultation médicale/psy<br>
+                    • <strong>Matin :</strong> 15 min relaxation musculaire complète<br>
+                    • <strong>Toutes les 2h :</strong> 3 min de respiration (alarme)<br>
+                    • <strong>Midi :</strong> Marche extérieure 15 min (obligatoire)<br>
+                    • <strong>Soir :</strong> Ancrage 5-4-3-2-1 + journal émotionnel<br>
+                    • <strong>Avant sommeil :</strong> Musique thérapeutique 30 min<br>
+                    • <strong>Éliminez :</strong> Café après 14h, écrans 1h avant sommeil<br>
+                    • <strong>Dormez :</strong> 8-9h minimum (non négociable)<br><br>
+                    <strong>📞 Ressources d'urgence :</strong><br>
+                    • Numéro national de prévention suicide : 3114<br>
+                    • SOS Amitié : 09 72 39 40 50<br>
+                    • Psychologues.fr : Trouver un thérapeute<br><br>
+                    <strong>🛑 Vous n'êtes PAS seul. L'aide existe. C'est OK de ne pas aller bien.</strong>`
+                };
+            }
+        },
+
+        showResult: (result) => {
+            const info = TestApp.getStressInfo(result.score);
+            
+            document.getElementById('test-card').style.display = 'none';
+            document.getElementById('test-result-card').style.display = 'block';
+            document.getElementById('test-recommendations-card').style.display = 'block';
+            
+            document.getElementById('result-emoji').textContent = info.emoji;
+            document.getElementById('result-score').textContent = `${result.score}/40`;
+            document.getElementById('result-level').textContent = info.level;
+            document.getElementById('result-date').textContent = result.date;
+            document.getElementById('result-interpretation').innerHTML = info.interpretation;
+            document.getElementById('test-recommendations').innerHTML = info.recommendations;
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        updateHistory: () => {
+            const history = Store.get('history') || [];
+            
+            if(history.length === 0) {
+                document.getElementById('test-history-card').style.display = 'none';
+                return;
+            }
+            
+            document.getElementById('test-history-card').style.display = 'block';
+            
+            const div = document.getElementById('test-history-list');
+            div.innerHTML = '';
+            
+            history.slice().reverse().slice(0, 10).forEach(h => {
+                const info = TestApp.getStressInfo(h.score);
+                const item = document.createElement('div');
+                item.className = 'history-item';
+                
+                let scoreClass = 'low';
+                if(h.score > 13 && h.score <= 26) scoreClass = 'moderate';
+                if(h.score > 26) scoreClass = 'high';
+                
+                item.innerHTML = `
+                    <div>
+                        <div style="font-weight:600;margin-bottom:3px">${h.date}</div>
+                        <div style="font-size:0.85rem;color:var(--text-light)">${info.level}</div>
+                    </div>
+                    <div>
+                        <div class="history-score ${scoreClass}">${h.score}/40</div>
+                        <div style="font-size:1.5rem;text-align:center">${info.emoji}</div>
+                    </div>
+                `;
+                
+                div.appendChild(item);
+            });
+        },
+
+        restart: () => {
+            TestApp.init();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    };
+
+    document.getElementById('test-next').onclick = TestApp.next;
+    document.getElementById('test-prev').onclick = TestApp.prev;
+
+    // --- INIT APP ---
+    TestApp.init();
+    Home.init();
+    affirmApp.renderList();
+    journalApp.render();
+    muscleApp.loadProgram();
+
+    // Load saved music links
+    ['calm', 'joy', 'fire'].forEach(type => {
+        const saved = Store.get(`music-${type}`);
+        if(saved && typeof saved === 'string') {
+            document.getElementById(`music-${type}`).value = saved;
+        }
+    });
+</script>
+</body>
+</html>
