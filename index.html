@@ -44,7 +44,8 @@
             background: var(--bg-gradient);
             color: var(--text-dark);
             min-height: 100vh;
-            padding-bottom: 100px; /* Espace nav */
+            padding-top: 100px; /* Espace pour nav en haut */
+            padding-bottom: 20px;
             overflow-x: hidden;
         }
 
@@ -90,9 +91,9 @@
         .btn-purple { background: var(--purple); box-shadow: 0 4px 12px rgba(149, 117, 205, 0.3); }
         .btn-teal { background: var(--teal); box-shadow: 0 4px 12px rgba(77, 182, 172, 0.3); }
 
-        /* NAVIGATION BOTTOM */
-        .bottom-nav {
-            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+        /* NAVIGATION TOP (au lieu de bottom) */
+        .top-nav {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
             width: 95%; max-width: 500px;
             background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(20px);
@@ -631,8 +632,8 @@
                 <button class="btn btn-purple" onclick="cbtApp.process()">🔍 Analyser & Recadrer</button>
 
                 <div class="cbt-result" id="cbt-result">
-                    <h3>💡 Recadrage Suggéré :</h3>
-                    <p style="font-size:1.05rem;line-height:1.6" id="cbt-output"></p>
+                    <h3>💡 Recadrage & Analyse :</h3>
+                    <div style="font-size:1.05rem;line-height:1.6" id="cbt-output"></div>
                     <button class="btn btn-outline" style="margin-top:15px" onclick="cbtApp.saveToJournal()">💾 Enregistrer dans le Journal</button>
                 </div>
 
@@ -743,7 +744,95 @@
         </div>
     </div>
 
-    <!-- VUE 4: TEST PSS-10 -->
+    <!-- VUE 4: NUTRITION -->
+    <div class="view" id="view-nutrition">
+        <h1>🍽️ Nutrition & Bien-être</h1>
+        
+        <div class="card">
+            <div class="music-edu" style="border-color:var(--relax)">
+                <strong>🥗 Alimentation anti-stress :</strong><br>
+                Certains nutriments réduisent le cortisol et boostent les neurotransmetteurs du bonheur : magnésium (légumes verts, noix), oméga-3 (poissons gras), tryptophane (banane, œufs), vitamine B (céréales complètes). Évitez sucre raffiné, caféine excessive et alcool qui amplifient l'anxiété.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 id="nutrition-title">Menu du Jour</h2>
+            <p style="color:var(--text-light);margin-bottom:20px" id="nutrition-date">Jour 1</p>
+            
+            <div id="nutrition-content">
+                <!-- Contenu dynamique -->
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:20px">
+                <button class="btn btn-outline" onclick="nutritionApp.prevDay()">← Jour Précédent</button>
+                <button class="btn" onclick="nutritionApp.nextDay()">Jour Suivant →</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>💡 Principes d'une Alimentation Anti-Stress</h3>
+            <div class="music-edu" style="border-color:var(--accent)">
+                <strong>🎯 Les 10 commandements nutritionnels :</strong><br><br>
+                
+                <strong>1. Magnésium = Anti-stress naturel</strong><br>
+                Épinards, amandes, chocolat noir 70%+, bananes. Réduit cortisol de 20-30%.<br><br>
+                
+                <strong>2. Oméga-3 = Cerveau heureux</strong><br>
+                Saumon, sardines, noix, graines de lin. Régule inflammation et humeur.<br><br>
+                
+                <strong>3. Tryptophane = Précurseur sérotonine</strong><br>
+                Dinde, œufs, fromage, banane, noix de cajou. "Hormone du bonheur".<br><br>
+                
+                <strong>4. Vitamines B = Énergie nerveuse</strong><br>
+                Céréales complètes, légumineuses, levure nutritionnelle. Gère stress chronique.<br><br>
+                
+                <strong>5. Vitamine C = Bouclier immunitaire</strong><br>
+                Agrumes, poivrons, kiwi, brocoli. Protège du stress oxydatif.<br><br>
+                
+                <strong>6. Protéines = Stabilité glycémie</strong><br>
+                Chaque repas doit en contenir. Évite pics/chutes d'énergie = anxiété.<br><br>
+                
+                <strong>7. Fibres = Microbiote heureux</strong><br>
+                Légumes, fruits, légumineuses. Axe intestin-cerveau crucial pour humeur.<br><br>
+                
+                <strong>8. Hydratation = Cerveau optimal</strong><br>
+                2L eau/jour. Déshydratation légère = baisse concentration + irritabilité.<br><br>
+                
+                <strong>9. Éviter sucres rapides</strong><br>
+                Pics glycémiques = pics cortisol. Préférer glucides complexes (IG bas).<br><br>
+                
+                <strong>10. Horaires réguliers</strong><br>
+                3 repas + 1-2 collations. Rythme stable = système nerveux stable.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🚫 Aliments à Limiter en Période de Stress</h3>
+            <div class="music-edu" style="border-color:var(--tension)">
+                <strong>❌ Les saboteurs d'humeur :</strong><br><br>
+                
+                • <strong>Caféine excessive (&gt;2 cafés/jour)</strong><br>
+                Stimule cortisol, amplifie anxiété, perturbe sommeil. OK le matin, éviter après 14h.<br><br>
+                
+                • <strong>Alcool</strong><br>
+                Dépresseur du SNC, perturbe sommeil REM, déshydrate. Effet rebond anxiogène.<br><br>
+                
+                • <strong>Sucres raffinés / Aliments ultra-transformés</strong><br>
+                Pics glycémiques → crashes → irritabilité. Inflammation chronique.<br><br>
+                
+                • <strong>Graisses trans / Fritures</strong><br>
+                Inflammation systémique, impact négatif sur cerveau et humeur.<br><br>
+                
+                • <strong>Sel excessif</strong><br>
+                Déshydratation, tension artérielle, surcharge rénale = stress corporel.<br><br>
+                
+                • <strong>Édulcorants artificiels</strong><br>
+                Perturbent microbiote, peuvent amplifier envies de sucré.
+            </div>
+        </div>
+    </div>
+
+    <!-- VUE 5: TEST PSS-10 -->
     <div class="view" id="view-test">
         <h1>📊 Test de Stress PSS-10</h1>
         
@@ -825,8 +914,8 @@
 
 </div>
 
-<!-- NAVIGATION BOTTOM -->
-<div class="bottom-nav">
+<!-- NAVIGATION TOP -->
+<div class="top-nav">
     <div class="nav-item active" onclick="router.navigate('home')">
         <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
         Accueil
@@ -838,6 +927,10 @@
     <div class="nav-item" onclick="router.navigate('mind')">
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
         Mental
+    </div>
+    <div class="nav-item" onclick="router.navigate('nutrition')">
+        <svg viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+        Nutrition
     </div>
     <div class="nav-item" onclick="router.navigate('test')">
         <svg viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
@@ -956,6 +1049,669 @@
             "Pouvez-vous reformuler cette pensée de manière plus équilibrée ?",
             "Quel est le scénario le plus réaliste (ni catastrophe ni idéal) ?",
             "Cette pensée reflète-t-elle votre valeur en tant que personne ou simplement un comportement ponctuel ?"
+        ],
+
+        menus: [
+            {
+                day: 1,
+                theme: "Détox Énergisante",
+                breakfast: {
+                    name: "Bowl Vitaminé aux Fruits Rouges",
+                    ingredients: ["200g yaourt grec nature", "1 banane", "100g fruits rouges mélangés", "30g flocons d'avoine", "1 c.s. graines de chia", "1 c.c. miel", "Quelques amandes concassées"],
+                    recipe: "Mélangez le yaourt avec les flocons d'avoine et les graines de chia. Ajoutez la banane en rondelles et les fruits rouges. Saupoudrez d'amandes et arrosez d'un filet de miel.",
+                    benefits: "🌟 <strong>Magnésium</strong> (amandes, banane) calme le système nerveux. <strong>Antioxydants</strong> (fruits rouges) protègent du stress oxydatif. <strong>Oméga-3</strong> (chia) régulent l'humeur. <strong>Protéines</strong> (yaourt) stabilisent la glycémie toute la matinée."
+                },
+                lunch: {
+                    name: "Saumon Grillé, Quinoa & Légumes Vapeur",
+                    ingredients: ["150g filet de saumon", "100g quinoa", "200g brocoli", "1 carotte", "1 citron", "2 c.s. huile d'olive", "Aneth, sel, poivre"],
+                    recipe: "Faites cuire le quinoa. Faites griller le saumon avec un filet d'huile d'olive, citron et aneth (10 min). Faites cuire les légumes à la vapeur (8 min). Servez ensemble avec un filet d'huile d'olive sur les légumes.",
+                    benefits: "🐟 <strong>Oméga-3</strong> (saumon) = anti-inflammatoire puissant, booste sérotonine. <strong>Protéines complètes</strong> (quinoa) + <strong>vitamines B</strong>. <strong>Magnésium</strong> (brocoli). Repas rassasiant sans lourdeur digestive."
+                },
+                dinner: {
+                    name: "Soupe Détox Légumes Verts & Toast Avocat",
+                    ingredients: ["2 courgettes", "200g épinards frais", "1 poireau", "1 gousse ail", "500ml bouillon légumes", "1 avocat", "2 tranches pain complet", "Graines de courge"],
+                    recipe: "Faites revenir poireau et ail, ajoutez courgettes coupées et bouillon. Ajoutez les épinards en fin de cuisson (2 min). Mixez. Servez avec toast d'avocat écrasé et graines de courge.",
+                    benefits: "🥬 <strong>Chlorophylle</strong> (légumes verts) détoxifie et alcalinise. <strong>Magnésium</strong> abondant (épinards). <strong>Fibres</strong> nourrissent microbiote. <strong>Graisses saines</strong> (avocat) favorisent absorption vitamines. Repas léger pour sommeil réparateur."
+                }
+            },
+            {
+                day: 2,
+                theme: "Anti-Inflammatoire Méditerranéen",
+                breakfast: {
+                    name: "Tartines Complètes Beurre d'Amande & Banane",
+                    ingredients: ["2 tranches pain complet", "2 c.s. beurre d'amande", "1 banane", "Cannelle", "Graines de lin moulues"],
+                    recipe: "Faites griller le pain. Tartinez de beurre d'amande. Ajoutez la banane en rondelles, saupoudrez de cannelle et graines de lin.",
+                    benefits: "🥜 <strong>Magnésium + vitamine E</strong> (amandes) anti-stress. <strong>Tryptophane</strong> (banane) précurseur sérotonine. <strong>Glucides complexes</strong> (pain complet) énergie stable. <strong>Oméga-3</strong> (lin) santé cérébrale."
+                },
+                lunch: {
+                    name: "Salade Méditerranéenne Complète",
+                    ingredients: ["200g pois chiches cuits", "Tomates cerises", "Concombre", "Olives noires", "Feta", "Oignon rouge", "Huile d'olive", "Citron", "Origan"],
+                    recipe: "Mélangez tous les légumes coupés avec les pois chiches. Ajoutez feta émiettée et olives. Assaisonnez avec huile d'olive, jus de citron, origan, sel, poivre.",
+                    benefits: "🫒 <strong>Graisses mono-insaturées</strong> (huile d'olive, olives) anti-inflammatoires. <strong>Protéines végétales</strong> (pois chiches) + <strong>fibres</strong>. <strong>Lycopène</strong> (tomates) antioxydant. Parfait équilibre macro-nutriments."
+                },
+                dinner: {
+                    name: "Papillote de Cabillaud aux Herbes & Riz Basmati",
+                    ingredients: ["150g cabillaud", "100g riz basmati", "1 citron", "Persil, basilic, thym", "Tomates cerises", "Huile d'olive"],
+                    recipe: "Disposez le cabillaud sur papier cuisson avec rondelles de citron, herbes, tomates cerises, filet d'huile. Fermez en papillote. Cuisez 20 min au four 180°C. Servez avec riz basmati.",
+                    benefits: "🐟 <strong>Protéines maigres</strong> (cabillaud) faciles à digérer. <strong>Vitamines B</strong> abondantes. <strong>Herbes fraîches</strong> = antioxydants concentrés. <strong>IG bas</strong> (riz basmati) = pas de pic glycémique le soir."
+                }
+            },
+            {
+                day: 3,
+                theme: "Boost Énergétique Naturel",
+                breakfast: {
+                    name: "Porridge Pomme-Cannelle aux Noix",
+                    ingredients: ["60g flocons d'avoine", "250ml lait d'amande", "1 pomme", "1 c.c. cannelle", "30g noix", "1 c.s. sirop d'érable"],
+                    recipe: "Faites cuire les flocons dans le lait d'amande (5 min). Ajoutez pomme râpée et cannelle. Servez avec noix concassées et filet de sirop d'érable.",
+                    benefits: "🌾 <strong>Bêta-glucanes</strong> (avoine) régulent glycémie et cholestérol. <strong>Magnésium</strong> (noix) relaxant musculaire. <strong>Fibres solubles</strong> satiété longue durée. <strong>Cannelle</strong> stabilise sucre sanguin."
+                },
+                lunch: {
+                    name: "Poulet Curry Coco & Légumes Colorés",
+                    ingredients: ["150g blanc de poulet", "200ml lait de coco", "2 c.c. curry", "Poivrons", "Brocoli", "Oignon", "Riz complet"],
+                    recipe: "Faites revenir le poulet coupé en dés avec oignon et curry. Ajoutez lait de coco et légumes coupés. Laissez mijoter 15 min. Servez avec riz complet.",
+                    benefits: "🥥 <strong>TCM</strong> (coco) = énergie rapide pour cerveau. <strong>Curcuma</strong> (curry) anti-inflammatoire puissant. <strong>Protéines</strong> (poulet) + <strong>vitamine C</strong> (poivrons). <strong>Fibres</strong> (riz complet)."
+                },
+                dinner: {
+                    name: "Omelette aux Légumes & Salade Verte",
+                    ingredients: ["3 œufs", "Épinards", "Tomates", "Champignons", "Fromage râpé", "Salade verte", "Vinaigrette maison"],
+                    recipe: "Battez les œufs. Faites revenir les légumes. Versez les œufs, ajoutez fromage. Cuisez à feu doux. Servez avec salade verte assaisonnée.",
+                    benefits: "🥚 <strong>Protéines complètes</strong> (œufs) + <strong>choline</strong> (santé cérébrale). <strong>Vitamines B12</strong> énergie nerveuse. <strong>Magnésium</strong> (épinards). <strong>Vitamine K</strong> (salade verte). Repas léger et nutritif."
+                }
+            },
+            {
+                day: 4,
+                theme: "Confort & Sérénité",
+                breakfast: {
+                    name: "Smoothie Bowl Mangue-Passion",
+                    ingredients: ["1 mangue", "1 fruit de la passion", "150g yaourt", "1 banane", "Granola", "Noix de coco râpée"],
+                    recipe: "Mixez mangue, passion, yaourt et banane jusqu'à texture crémeuse. Versez dans un bol. Ajoutez granola et coco râpée.",
+                    benefits: "🥭 <strong>Vitamine C</strong> (mangue) booste immunité. <strong>Magnésium</strong> (banane) + <strong>probiotiques</strong> (yaourt) santé intestinale. <strong>Tryptophane</strong> précurseur sérotonine. Démarrage tropical et joyeux!"
+                },
+                lunch: {
+                    name: "Buddha Bowl Végétarien Complet",
+                    ingredients: ["100g riz complet", "100g lentilles corail", "Avocat", "Carotte râpée", "Chou rouge", "Graines de sésame", "Sauce tahini"],
+                    recipe: "Disposez dans un bol : riz, lentilles cuites, légumes crus, avocat. Arrosez de sauce tahini (tahini + citron + eau + ail). Parsemez de graines de sésame.",
+                    benefits: "🌈 <strong>Protéines complètes</strong> (riz + légumineuses). <strong>Fer</strong> (lentilles) + <strong>vitamine C</strong> (chou) = absorption optimale. <strong>Graisses saines</strong> (avocat, tahini). <strong>Arc-en-ciel nutritionnel</strong> = tous micronutriments."
+                },
+                dinner: {
+                    name: "Soupe Miso & Edamame",
+                    ingredients: ["2 c.s. pâte miso", "100g edamame", "Tofu soyeux", "Algue wakame", "Ciboule", "Champignons shiitake"],
+                    recipe: "Faites bouillir 500ml d'eau. Dissolvez le miso (hors feu). Ajoutez edamame, tofu coupé, wakame réhydratée, champignons. Réchauffez sans bouillir. Parsemez de ciboule.",
+                    benefits: "🍜 <strong>Probiotiques</strong> (miso fermenté) = microbiote heureux. <strong>Protéines végétales</strong> (edamame, tofu). <strong>Iode</strong> (wakame) thyroïde. <strong>Isoflavones</strong> (soja) équilibre hormonal. Umami = satisfaction sans lourdeur."
+                }
+            },
+            {
+                day: 5,
+                theme: "Force & Vitalité",
+                breakfast: {
+                    name: "Œufs Brouillés Saumon Fumé & Avocat",
+                    ingredients: ["3 œufs", "50g saumon fumé", "½ avocat", "Ciboulette", "Pain complet grillé"],
+                    recipe: "Battez les œufs et cuisez-les à feu doux en remuant. Ajoutez saumon fumé émietté en fin de cuisson. Servez avec avocat tranché, ciboulette et pain grillé.",
+                    benefits: "💪 <strong>Protéines de haute qualité</strong> (œufs + saumon). <strong>Oméga-3</strong> anti-inflammatoire. <strong>Graisses mono-insaturées</strong> (avocat). <strong>Vitamine D</strong> (saumon). Petit-déjeuner de champion!"
+                },
+                lunch: {
+                    name: "Steak de Bœuf Maigre & Patate Douce Rôtie",
+                    ingredients: ["150g steak de bœuf", "1 patate douce", "Haricots verts", "Huile d'olive", "Romarin", "Ail"],
+                    recipe: "Coupez la patate douce en quartiers, assaisonnez d'huile, romarin, ail. Rôtissez 30 min à 200°C. Grillez le steak (saignant/à point). Cuisez haricots verts vapeur.",
+                    benefits: "🥩 <strong>Fer héminique</strong> (bœuf) + <strong>vitamine C</strong> (patate douce) = absorption maximale. <strong>Protéines</strong> reconstruction musculaire. <strong>Bêta-carotène</strong> (patate) antioxydant. <strong>Vitamines B</strong> énergie."
+                },
+                dinner: {
+                    name: "Wok de Crevettes & Légumes Croquants",
+                    ingredients: ["200g crevettes", "Brocoli", "Poivrons", "Courgettes", "Sauce soja", "Gingembre", "Ail", "Nouilles de riz"],
+                    recipe: "Faites sauter les crevettes avec ail et gingembre. Ajoutez légumes coupés. Cuisez à feu vif 5-7 min. Ajoutez sauce soja. Servez avec nouilles de riz.",
+                    benefits: "🦐 <strong>Protéines maigres</strong> (crevettes) + <strong>sélénium</strong> antioxydant. <strong>Gingembre</strong> anti-inflammatoire + digestion. <strong>Légumes croquants</strong> = fibres + vitamines préservées. <strong>Cuisson rapide</strong> = nutriments intacts."
+                }
+            },
+            {
+                day: 6,
+                theme: "Gourmandise Saine",
+                breakfast: {
+                    name: "Pancakes Banane-Avoine au Chocolat Noir",
+                    ingredients: ["2 bananes écrasées", "100g flocons d'avoine", "2 œufs", "1 c.c. levure", "30g chocolat noir 70%", "Sirop d'érable"],
+                    recipe: "Mixez bananes, avoine, œufs et levure. Faites cuire des petits pancakes à la poêle. Servez avec pépites de chocolat noir et filet de sirop d'érable.",
+                    benefits: "🍫 <strong>Magnésium</strong> (chocolat noir, avoine, banane) trio anti-stress. <strong>Flavonoïdes</strong> (cacao) améliore humeur. <strong>Protéines</strong> (œufs). <strong>Fibres</strong> satiété. Gourmandise nutritive sans culpabilité!"
+                },
+                lunch: {
+                    name: "Pizza Maison Base Complète & Légumes Grillés",
+                    ingredients: ["Pâte à pizza complète", "Sauce tomate", "Mozzarella", "Courgettes", "Aubergines", "Poivrons", "Basilic frais", "Huile d'olive"],
+                    recipe: "Étalez la pâte, sauce tomate, légumes grillés tranchés, mozzarella. Enfournez 15 min à 220°C. Ajoutez basilic frais et filet d'huile d'olive en sortie.",
+                    benefits: "🍕 <strong>Version saine</strong> : farine complète (fibres) + légumes abondants. <strong>Lycopène</strong> (tomate cuite) biodisponible. <strong>Calcium</strong> (mozzarella). <strong>Antioxydants</strong> (légumes colorés). Plaisir ET nutrition!"
+                },
+                dinner: {
+                    name: "Soupe de Lentilles & Pain Complet",
+                    ingredients: ["200g lentilles vertes", "Carottes", "Céleri", "Oignon", "Ail", "Cumin", "Bouillon légumes", "Pain complet"],
+                    recipe: "Faites revenir oignon, ail, carottes, céleri. Ajoutez lentilles, cumin, bouillon. Laissez mijoter 30 min. Mixez partiellement pour texture crémeuse. Servez avec pain complet.",
+                    benefits: "🫘 <strong>Protéines végétales</strong> (lentilles) + <strong>fer</strong>. <strong>Fibres solubles</strong> régulent glycémie. <strong>Magnésium, zinc, vitamine B</strong>. <strong>Cumin</strong> digestion. Repas réconfortant et complet."
+                }
+            },
+            {
+                day: 7,
+                theme: "Détox du Weekend",
+                breakfast: {
+                    name: "Smoothie Vert Détox",
+                    ingredients: ["1 poignée épinards", "1 kiwi", "½ concombre", "1 branche céleri", "1 pomme verte", "Jus de citron", "Graines de chia"],
+                    recipe: "Mixez tous les ingrédients avec 200ml d'eau et le jus d'un demi-citron. Ajoutez graines de chia. Buvez frais.",
+                    benefits: "🥬 <strong>Chlorophylle</strong> détoxifiante. <strong>Vitamine C</strong> (kiwi) booste immunité. <strong>Enzymes digestives</strong> (céleri). <strong>Fibres</strong> (chia) régularité intestinale. <strong>Hydratation</strong> (concombre). Reset digestif!"
+                },
+                lunch: {
+                    name: "Salade Quinoa-Avocat-Saumon",
+                    ingredients: ["100g quinoa", "100g saumon fumé", "1 avocat", "Roquette", "Tomates cerises", "Graines de courge", "Vinaigrette citron"],
+                    recipe: "Disposez quinoa cuit refroidi, roquette, tomates, avocat, saumon. Parsemez de graines de courge. Arrosez de vinaigrette citron.",
+                    benefits: "🥗 <strong>Protéines complètes</strong> (quinoa + saumon). <strong>Oméga-3</strong> puissants. <strong>Graisses saines</strong> (avocat). <strong>Zinc</strong> (graines de courge) immunité. <strong>Vitamines B</strong>. Salade ultra-nutritive."
+                },
+                dinner: {
+                    name: "Bouillon de Légumes Maison & Légumes Racines",
+                    ingredients: ["Carottes", "Panais", "Navet", "Poireau", "Céleri", "Oignon", "Ail", "Thym", "Laurier"],
+                    recipe: "Faites mijoter tous les légumes coupés dans 1,5L d'eau avec herbes pendant 45 min. Filtrez pour bouillon clair ou laissez les légumes pour soupe complète.",
+                    benefits: "🍲 <strong>Minéraux concentrés</strong> (bouillon). <strong>Légumes racines</strong> = prébiotiques. <strong>Faible calories, haute nutrition</strong>. <strong>Réconfortant</strong> sans lourdeur. Parfait pour repos digestif et détox douce."
+                }
+            },
+            {
+                day: 8,
+                theme: "Énergie Asiatique",
+                breakfast: {
+                    name: "Congee de Riz & Œuf Mollet",
+                    ingredients: ["100g riz blanc", "1 œuf", "Bouillon de poulet", "Gingembre", "Ciboule", "Sauce soja"],
+                    recipe: "Cuisez le riz dans 4× son volume de bouillon (1h, texture bouillie). Ajoutez gingembre râpé. Servez avec œuf mollet, ciboule et quelques gouttes de sauce soja.",
+                    benefits: "🍚 <strong>Digestion facile</strong> (riz cuit longtemps). <strong>Réconfortant</strong> pour système digestif. <strong>Gingembre</strong> anti-nausée. <strong>Protéines</strong> (œuf). Petit-déjeuner traditionnel chinois énergisant."
+                },
+                lunch: {
+                    name: "Poulet Teriyaki & Riz Sauté aux Légumes",
+                    ingredients: ["150g poulet", "Sauce teriyaki", "Riz complet", "Edamame", "Carottes", "Petits pois", "Sésame"],
+                    recipe: "Faites mariner le poulet dans sauce teriyaki (30 min). Grillez. Faites sauter riz cuit avec légumes. Servez ensemble, parsemez de sésame.",
+                    benefits: "🍗 <strong>Protéines maigres</strong> (poulet). <strong>Protéines végétales</strong> (edamame). <strong>Fibres</strong> (riz complet). <strong>Calcium</strong> (sésame). <strong>Sauce modérée</strong> = saveur sans excès sodium."
+                },
+                dinner: {
+                    name: "Soupe Pho Vietnamienne Simplifiée",
+                    ingredients: ["Bouillon de bœuf", "Nouilles de riz", "Bœuf finement tranché", "Germes de soja", "Basilic thaï", "Citron vert", "Piment"],
+                    recipe: "Faites chauffer le bouillon épicé (anis étoilé, cannelle). Cuisez les nouilles. Versez bouillon bouillant sur bœuf cru tranché fin (cuit instantanément). Ajoutez garnitures fraîches.",
+                    benefits: "🍜 <strong>Bouillon riche en collagène</strong> (santé articulaire). <strong>Protéines</strong> (bœuf). <strong>Herbes fraîches</strong> antioxydantes. <strong>Épices</strong> (anis, cannelle) digestion. <strong>Hydratant et léger</strong>."
+                }
+            },
+            {
+                day: 9,
+                theme: "Méditerranée Ensoleillée",
+                breakfast: {
+                    name: "Focaccia Tomate-Mozzarella & Jus d'Orange Frais",
+                    ingredients: ["2 tranches focaccia", "Tomates", "Mozzarella", "Basilic", "Huile d'olive", "2 oranges"],
+                    recipe: "Garnissez focaccia de tomates, mozzarella, basilic, filet d'huile. Passez 5 min au four. Servez avec jus d'orange pressé maison.",
+                    benefits: "🍊 <strong>Vitamine C</strong> (orange) absorption fer. <strong>Lycopène</strong> (tomate). <strong>Calcium</strong> (mozzarella). <strong>Antioxydants</strong> (basilic). <strong>Graisses saines</strong> (huile d'olive). Petit-déj' italien revigorant!"
+                },
+                lunch: {
+                    name: "Moussaka Allégée aux Aubergines",
+                    ingredients: ["Aubergines", "Viande hachée maigre", "Sauce tomate", "Oignon", "Ail", "Cannelle", "Béchamel légère", "Parmesan"],
+                    recipe: "Grillez aubergines tranchées. Faites revenir viande avec oignon, ail, tomate, cannelle. Montez en couches avec béchamel légère. Saupoudrez parmesan. Cuisez 30 min à 180°C.",
+                    benefits: "🍆 <strong>Antioxydants</strong> (aubergines, tomate). <strong>Protéines</strong> (viande). <strong>Cannelle</strong> régule glycémie. <strong>Calcium</strong> (béchamel, parmesan). Version allégée d'un classique grec réconfortant."
+                },
+                dinner: {
+                    name: "Salade Grecque Traditionnelle",
+                    ingredients: ["Tomates", "Concombre", "Poivron vert", "Olives Kalamata", "Feta", "Oignon rouge", "Huile d'olive", "Origan"],
+                    recipe: "Coupez tous les légumes en gros morceaux. Ajoutez olives et feta en bloc. Assaisonnez généreusement d'huile d'olive et origan. Pas de laitue dans une vraie salade grecque!",
+                    benefits: "🥒 <strong>Graisses mono-insaturées</strong> (huile, olives) cœur. <strong>Lycopène</strong> (tomate). <strong>Calcium</strong> (feta). <strong>Hydratation</strong> (concombre). <strong>Probiotiques</strong> (feta fermentée). Fraîcheur méditerranéenne."
+                }
+            },
+            {
+                day: 10,
+                theme: "Réconfort Automnal",
+                breakfast: {
+                    name: "Pain d'Épices Maison & Compote Pomme-Cannelle",
+                    ingredients: ["2 tranches pain d'épices", "2 pommes", "Cannelle", "Beurre d'amande", "Raisins secs"],
+                    recipe: "Faites cuire pommes coupées avec cannelle et raisins (compote). Tartinez pain d'épices de beurre d'amande. Servez avec compote chaude.",
+                    benefits: "🍂 <strong>Épices chauffantes</strong> (gingembre, cannelle) digestion. <strong>Magnésium</strong> (amandes). <strong>Fibres</strong> (pommes). <strong>Fer</strong> (raisins). <strong>Réconfort</strong> sans sucres raffinés. Automne dans l'assiette!"
+                },
+                lunch: {
+                    name: "Blanquette de Veau aux Légumes Anciens",
+                    ingredients: ["200g veau", "Carottes", "Navets", "Poireaux", "Crème légère", "Bouillon", "Champignons", "Riz basmati"],
+                    recipe: "Faites mijoter veau avec bouillon et légumes (1h). Ajoutez crème et champignons (10 min). Servez avec riz basmati.",
+                    benefits: "🥘 <strong>Protéines tendres</strong> (veau). <strong>Légumes racines</strong> minéraux. <strong>Crème modérée</strong> = onctuosité. <strong>Bouillon</strong> hydratation. Plat traditionnel français réconfortant et digeste."
+                },
+                dinner: {
+                    name: "Soupe Butternut-Gingembre & Graines Grillées",
+                    ingredients: ["500g courge butternut", "1 oignon", "Gingembre frais", "Lait de coco", "Bouillon", "Graines de courge"],
+                    recipe: "Faites rôtir butternut et oignon 30 min. Mixez avec gingembre, bouillon, lait de coco. Servez avec graines de courge grillées.",
+                    benefits: "🎃 <strong>Bêta-carotène</strong> (butternut) antioxydant puissant. <strong>Fibres</strong> satiété. <strong>Gingembre</strong> anti-inflammatoire. <strong>Magnésium</strong> (graines). <strong>Velouté</strong> = réconfort nutritif."
+                }
+            },
+            {
+                day: 11,
+                theme: "Détox Printanière",
+                breakfast: {
+                    name: "Smoothie Bowl Kiwi-Épinards",
+                    ingredients: ["2 kiwis", "1 poignée épinards", "1 banane", "Lait d'amande", "Graines de chia", "Noix de coco"],
+                    recipe: "Mixez kiwis, épinards, banane avec lait d'amande. Versez dans un bol. Garnissez de chia et coco râpée.",
+                    benefits: "🥝 <strong>Vitamine C</strong> (kiwi) stimule immunité. <strong>Chlorophylle</strong> (épinards) détox. <strong>Potassium</strong> (banane) équilibre hydrique. <strong>Oméga-3</strong> (chia). <strong>Enzymes digestives</strong>."
+                },
+                lunch: {
+                    name: "Tartare de Saumon & Avocat sur Toast",
+                    ingredients: ["150g saumon frais", "½ avocat", "Citron vert", "Ciboulette", "Échalote", "Pain complet", "Roquette"],
+                    recipe: "Coupez saumon en petits dés. Mélangez avec échalote, citron, ciboulette. Écrasez avocat avec citron. Tartinez toast, ajoutez roquette, avocat, puis tartare.",
+                    benefits: "🐟 <strong>Oméga-3 purs</strong> (saumon cru) non dénaturés. <strong>Protéines de qualité</strong>. <strong>Graisses mono-insaturées</strong> (avocat). <strong>Vitamine E</strong>. <strong>Fraîcheur printanière</strong>."
+                },
+                dinner: {
+                    name: "Asperges Vapeur & Œuf Poché",
+                    ingredients: ["500g asperges vertes", "2 œufs", "Parmesan", "Huile d'olive", "Citron", "Fleur de sel"],
+                    recipe: "Cuisez asperges à la vapeur (8 min). Pochez les œufs (3 min). Disposez asperges, œuf dessus, copeaux de parmesan, filet d'huile, citron.",
+                    benefits: "🌱 <strong>Asperges</strong> = diurétique naturel + <strong>folates</strong>. <strong>Protéines</strong> (œuf). <strong>Calcium</strong> (parmesan). <strong>Antioxydants</strong>. Repas léger et élégant, détox doux."
+                }
+            },
+            {
+                day: 12,
+                theme: "Force Latino",
+                breakfast: {
+                    name: "Huevos Rancheros Simplifiés",
+                    ingredients: ["2 œufs", "Haricots noirs", "Salsa tomate", "Avocat", "Tortillas maïs", "Coriandre"],
+                    recipe: "Réchauffez haricots avec salsa. Faites frire les œufs. Disposez sur tortillas chaudes. Ajoutez avocat et coriandre.",
+                    benefits: "🌮 <strong>Protéines complètes</strong> (œufs + haricots). <strong>Fibres</strong> (haricots noirs). <strong>Graisses saines</strong> (avocat). <strong>Lycopène</strong> (salsa). <strong>Maïs complet</strong> sans gluten. Énergie mexicaine!"
+                },
+                lunch: {
+                    name: "Chili Con Carne Maison",
+                    ingredients: ["200g bœuf haché maigre", "Haricots rouges", "Tomates", "Poivrons", "Oignon", "Cumin", "Piment", "Riz complet"],
+                    recipe: "Faites revenir bœuf avec oignon. Ajoutez poivrons, tomates, haricots, épices. Laissez mijoter 30 min. Servez avec riz complet.",
+                    benefits: "🌶️ <strong>Protéines mixtes</strong> (viande + légumineuses). <strong>Fer</strong> abondant. <strong>Fibres</strong> satiété. <strong>Capsaïcine</strong> (piment) booste métabolisme. <strong>Lycopène</strong> (tomate). Plat complet tex-mex."
+                },
+                dinner: {
+                    name: "Tacos Poisson Grillé & Chou Rouge",
+                    ingredients: ["150g poisson blanc", "Tortillas", "Chou rouge râpé", "Avocat", "Citron vert", "Coriandre", "Yaourt"],
+                    recipe: "Grillez le poisson avec épices. Mélangez chou avec citron. Montez tacos : tortilla, chou, poisson, avocat, yaourt, coriandre.",
+                    benefits: "🐠 <strong>Protéines maigres</strong> (poisson). <strong>Antioxydants</strong> (chou rouge). <strong>Probiotiques</strong> (yaourt). <strong>Graisses saines</strong> (avocat). <strong>Vitamine C</strong>. Tacos santé explosifs en goût!"
+                }
+            },
+            {
+                day: 13,
+                theme: "Zen Végétarien",
+                breakfast: {
+                    name: "Chia Pudding Cacao-Noisette",
+                    ingredients: ["3 c.s. graines de chia", "200ml lait d'amande", "1 c.s. cacao", "1 c.s. beurre de noisette", "Banane", "Noisettes concassées"],
+                    recipe: "Mélangez chia, lait, cacao, beurre de noisette. Réfrigérez 4h ou nuit. Servez avec banane et noisettes.",
+                    benefits: "🌰 <strong>Oméga-3</strong> (chia) concentration mentale. <strong>Magnésium</strong> (cacao, noisettes) relaxation. <strong>Protéines végétales</strong>. <strong>Fibres</strong> satiété. <strong>Flavonoïdes</strong> humeur."
+                },
+                lunch: {
+                    name: "Curry de Pois Chiches & Épinards",
+                    ingredients: ["200g pois chiches", "200g épinards", "Lait de coco", "Curry", "Tomates", "Oignon", "Ail", "Riz basmati"],
+                    recipe: "Faites revenir oignon, ail, curry. Ajoutez tomates, pois chiches, lait de coco. Laissez mijoter 20 min. Ajoutez épinards (2 min). Servez avec riz.",
+                    benefits: "🥥 <strong>Protéines végétales complètes</strong> (pois chiches + riz). <strong>Fer</strong> (épinards). <strong>Curcuma</strong> (curry) anti-inflammatoire. <strong>TCM</strong> (coco) énergie. Végétarien ultra-nutritif."
+                },
+                dinner: {
+                    name: "Salade Tofu Grillé Sésame-Gingembre",
+                    ingredients: ["200g tofu ferme", "Salade mixte", "Edamame", "Carottes", "Sauce sésame-gingembre", "Graines de sésame"],
+                    recipe: "Faites griller tofu mariné (sauce soja, gingembre). Disposez sur salade avec légumes et edamame. Arrosez de sauce sésame.",
+                    benefits: "🥬 <strong>Protéines végétales</strong> (tofu, edamame). <strong>Calcium</strong> (tofu, sésame). <strong>Isoflavones</strong> équilibre hormonal. <strong>Gingembre</strong> digestion. <strong>Salade croquante</strong> = enzymes vivantes."
+                }
+            },
+            {
+                day: 14,
+                theme: "Brunch Gourmand",
+                breakfast: {
+                    name: "Gaufres Complètes Fruits Rouges & Yaourt Grec",
+                    ingredients: ["Farine complète", "Œuf", "Lait", "Levure", "Fruits rouges frais", "Yaourt grec", "Miel"],
+                    recipe: "Préparez pâte à gaufres avec farine complète. Cuisez au gaufrier. Servez avec yaourt grec, fruits rouges et filet de miel.",
+                    benefits: "🧇 <strong>Glucides complexes</strong> (farine complète). <strong>Protéines</strong> (yaourt, œuf). <strong>Antioxydants</strong> (fruits rouges). <strong>Probiotiques</strong> (yaourt). <strong>Plaisir du weekend</strong> nutritif!"
+                },
+                lunch: {
+                    name: "Quiche Lorraine Allégée & Salade",
+                    ingredients: ["Pâte brisée", "3 œufs", "200ml crème légère", "Lardons", "Fromage râpé", "Salade verte"],
+                    recipe: "Disposez lardons sur pâte. Battez œufs avec crème et fromage. Versez sur pâte. Cuisez 35 min à 180°C. Servez avec salade.",
+                    benefits: "🥧 <strong>Protéines</strong> (œufs). <strong>Calcium</strong> (fromage, crème). <strong>Version allégée</strong> avec moins de crème. <strong>Salade</strong> équilibre. Classique français réconfortant et complet."
+                },
+                dinner: {
+                    name: "Soupe Légumes du Potager",
+                    ingredients: ["Carottes", "Courgettes", "Poireaux", "Pommes de terre", "Haricots verts", "Bouillon", "Herbes fraîches"],
+                    recipe: "Faites mijoter tous les légumes coupés dans le bouillon (30 min). Mixez partiellement. Ajoutez herbes fraîches.",
+                    benefits: "🥕 <strong>Vitamines A, C, K</strong> abondantes. <strong>Fibres</strong> variées. <strong>Minéraux</strong> (potassium, magnésium). <strong>Hydratation</strong>. <strong>Faible calories</strong>. Soupe familiale réconfortante après un brunch copieux."
+                }
+            },
+            {
+                day: 15,
+                theme: "Exotique Indien",
+                breakfast: {
+                    name: "Lassi Mangue-Cardamome",
+                    ingredients: ["1 mangue", "200g yaourt", "Cardamome", "Miel", "Eau de rose", "Pistaches"],
+                    recipe: "Mixez mangue, yaourt, cardamome, miel avec un peu d'eau. Ajoutez une goutte d'eau de rose. Servez avec pistaches concassées.",
+                    benefits: "🥭 <strong>Probiotiques</strong> (yaourt) santé intestinale. <strong>Vitamine C</strong> (mangue). <strong>Cardamome</strong> digestion. <strong>Magnésium</strong> (pistaches). Boisson indienne rafraîchissante et nutritive."
+                },
+                lunch: {
+                    name: "Poulet Tikka Masala & Riz Basmati",
+                    ingredients: ["200g poulet", "Yaourt", "Épices tikka", "Tomates", "Crème de coco", "Riz basmati", "Coriandre"],
+                    recipe: "Marinez poulet dans yaourt + épices (2h). Grillez. Préparez sauce (tomates, crème coco, épices). Ajoutez poulet. Servez avec riz et coriandre.",
+                    benefits: "🍛 <strong>Curcuma</strong> anti-inflammatoire puissant. <strong>Protéines</strong> (poulet). <strong>Probiotiques</strong> (yaourt marinade). <strong>TCM</strong> (coco). <strong>IG bas</strong> (riz basmati). Saveurs indiennes authentiques."
+                },
+                dinner: {
+                    name: "Dal de Lentilles Épicé & Chapati",
+                    ingredients: ["200g lentilles corail", "Cumin", "Curcuma", "Gingembre", "Ail", "Tomate", "Épinards", "Pain chapati"],
+                    recipe: "Cuisez lentilles avec épices et tomate (20 min). Ajoutez épinards en fin. Servez avec chapati chaud.",
+                    benefits: "🫘 <strong>Protéines végétales</strong> (lentilles). <strong>Fer</strong> + <strong>folates</strong>. <strong>Curcuma</strong> santé cognitive. <strong>Gingembre</strong> digestion. <strong>Fibres</strong>. Plat végétarien indien complet et réconfortant."
+                }
+            },
+            {
+                day: 16,
+                theme: "Nordic Light",
+                breakfast: {
+                    name: "Avoine Overnight Myrtilles & Amandes",
+                    ingredients: ["60g flocons d'avoine", "200ml lait", "Myrtilles", "Amandes effilées", "Miel", "Cannelle"],
+                    recipe: "Mélangez avoine et lait la veille. Réfrigérez nuit. Le matin, ajoutez myrtilles, amandes, miel, cannelle.",
+                    benefits: "🫐 <strong>Anthocyanes</strong> (myrtilles) antioxydants puissants. <strong>Bêta-glucanes</strong> (avoine) cholestérol. <strong>Magnésium</strong> (amandes). <strong>Fibres</strong>. Petit-déjeuner nordique pratique et nutritif."
+                },
+                lunch: {
+                    name: "Gravlax Maison & Pain de Seigle",
+                    ingredients: ["150g saumon cru", "Aneth", "Sel", "Sucre", "Pain de seigle", "Crème fraîche", "Concombre"],
+                    recipe: "Marinez saumon avec sel, sucre, aneth (24h). Tranchez finement. Servez sur pain de seigle avec crème et concombre.",
+                    benefits: "🐟 <strong>Oméga-3 conservés</strong> (saumon cru mariné). <strong>Protéines qualité</strong>. <strong>Fibres</strong> (seigle). <strong>Probiotiques</strong> (crème fermentée). Tradition scandinave élégante."
+                },
+                dinner: {
+                    name: "Soupe de Saumon Finlandaise (Lohikeitto)",
+                    ingredients: ["200g saumon", "Pommes de terre", "Poireaux", "Aneth", "Crème", "Bouillon poisson"],
+                    recipe: "Cuisez pommes de terre et poireaux dans bouillon. Ajoutez saumon coupé (5 min). Ajoutez crème et aneth. Ne pas bouillir après crème.",
+                    benefits: "🍲 <strong>Oméga-3</strong> (saumon). <strong>Protéines</strong> complètes. <strong>Potassium</strong> (pommes de terre). <strong>Aneth</strong> digestion. Soupe crémeuse finlandaise réconfortante."
+                }
+            },
+            {
+                day: 17,
+                theme: "Méditerranée du Sud",
+                breakfast: {
+                    name: "Shakshuka aux Épinards",
+                    ingredients: ["3 œufs", "Tomates", "Poivrons", "Oignon", "Épinards", "Cumin", "Paprika", "Pain pita"],
+                    recipe: "Faites mijoter sauce tomate-poivrons-épices. Ajoutez épinards. Creusez des puits, cassez les œufs. Couvrez jusqu'à cuisson œufs. Servez avec pain pita.",
+                    benefits: "🍳 <strong>Lycopène</strong> (tomates cuites) biodisponible. <strong>Protéines</strong> (œufs). <strong>Fer</strong> (épinards). <strong>Vitamines C</strong> (poivrons). Petit-déjeuner israélien complet et savoureux."
+                },
+                lunch: {
+                    name: "Couscous Végétarien aux Sept Légumes",
+                    ingredients: ["Semoule", "Carottes", "Courgettes", "Navets", "Pois chiches", "Raisins secs", "Épices ras-el-hanout", "Bouillon"],
+                    recipe: "Cuisez légumes et pois chiches dans bouillon épicé (30 min). Préparez semoule (versez bouillon bouillant, couvrez 5 min). Servez ensemble avec raisins.",
+                    benefits: "🥕 <strong>Protéines végétales</strong> (pois chiches + semoule). <strong>Arc-en-ciel de légumes</strong> = tous micronutriments. <strong>Épices</strong> digestion. <strong>Raisins</strong> fer. Tradition nord-africaine végétale."
+                },
+                dinner: {
+                    name: "Sardines Grillées & Salade Tomate-Concombre",
+                    ingredients: ["4 sardines fraîches", "Tomates", "Concombre", "Oignon", "Citron", "Huile d'olive", "Menthe"],
+                    recipe: "Grillez sardines avec citron et herbes (6 min). Préparez salade fraîche. Servez ensemble avec pain complet.",
+                    benefits: "🐟 <strong>Oméga-3 concentrés</strong> (sardines). <strong>Calcium</strong> (arêtes). <strong>Vitamine D</strong>. <strong>Protéines</strong> complètes. <strong>Hydratation</strong> (salade). Repas méditerranéen simple et santé."
+                }
+            },
+            {
+                day: 18,
+                theme: "Comfort Food Sain",
+                breakfast: {
+                    name: "Crêpes Complètes Beurre de Cacahuète-Banane",
+                    ingredients: ["Farine complète", "Œufs", "Lait", "Beurre de cacahuète", "Banane", "Sirop d'érable"],
+                    recipe: "Préparez pâte à crêpes. Cuisez finement. Tartinez de beurre de cacahuète. Ajoutez banane et filet de sirop.",
+                    benefits: "🥞 <strong>Protéines</strong> (œufs, cacahuètes). <strong>Magnésium</strong> abondant. <strong>Fibres</strong> (farine complète). <strong>Potassium</strong> (banane). Petit-déjeuner réconfortant et nutritif."
+                },
+                lunch: {
+                    name: "Burger Maison Complet & Patate Douce Wedges",
+                    ingredients: ["Pain burger complet", "Steak haché maigre", "Cheddar", "Laitue", "Tomate", "Oignon", "Patate douce"],
+                    recipe: "Grillez le steak. Montez burger avec légumes frais et cheddar. Cuisez wedges de patate douce au four (épices + huile, 25 min 200°C).",
+                    benefits: "🍔 <strong>Version saine</strong> : pain complet, viande maigre, patate douce (pas frites). <strong>Protéines</strong> + <strong>bêta-carotène</strong>. <strong>Fibres</strong>. <strong>Calcium</strong> (fromage). Plaisir gourmand équilibré."
+                },
+                dinner: {
+                    name: "Mac & Cheese Léger aux Brocolis",
+                    ingredients: ["Pâtes complètes", "Brocoli", "Fromage râpé", "Lait", "Farine", "Muscade"],
+                    recipe: "Cuisez pâtes et brocoli ensemble. Préparez béchamel légère avec fromage. Mélangez tout. Gratinez 10 min au four.",
+                    benefits: "🧀 <strong>Calcium</strong> (fromage, lait). <strong>Fibres</strong> (pâtes complètes). <strong>Sulforaphane</strong> (brocoli) anticancer. <strong>Protéines</strong>. Comfort food allégé avec légumes."
+                }
+            },
+            {
+                day: 19,
+                theme: "Super Aliments",
+                breakfast: {
+                    name: "Açai Bowl Complet",
+                    ingredients: ["1 sachet açai surgelé", "Banane", "Myrtilles", "Granola", "Noix de coco", "Graines de chia", "Miel"],
+                    recipe: "Mixez açai avec banane et myrtilles. Versez dans bol. Garnissez de granola, coco, chia, miel.",
+                    benefits: "🫐 <strong>Anthocyanes</strong> (açai) super antioxydant. <strong>Oméga-3</strong> (chia). <strong>Fibres</strong>. <strong>Magnésium</strong>. <strong>Vitamines E</strong>. Bowl Instagram nutritif!"
+                },
+                lunch: {
+                    name: "Poke Bowl Saumon-Avocat",
+                    ingredients: ["150g saumon cru", "Riz sushi", "Avocat", "Edamame", "Algue wakame", "Graines de sésame", "Sauce soja"],
+                    recipe: "Disposez riz dans bol. Ajoutez saumon coupé, avocat, edamame, wakame réhydratée. Parsemez sésame. Arrosez sauce soja.",
+                    benefits: "🍱 <strong>Oméga-3 purs</strong> (saumon). <strong>Protéines végétales</strong> (edamame). <strong>Graisses saines</strong> (avocat). <strong>Iode</strong> (wakame). <strong>Calcium</strong> (sésame). Poke bowl hawaïen complet."
+                },
+                dinner: {
+                    name: "Soupe Miso Complète aux Super Aliments",
+                    ingredients: ["Miso", "Tofu", "Shiitake", "Wakame", "Gingembre", "Graines germées", "Ciboule"],
+                    recipe: "Faites bouillir eau avec gingembre. Dissolvez miso hors feu. Ajoutez tofu, champignons, wakame. Garnissez de graines germées et ciboule.",
+                    benefits: "🍄 <strong>Probiotiques</strong> (miso). <strong>Protéines</strong> (tofu). <strong>Bêta-glucanes</strong> (shiitake) immunité. <strong>Enzymes vivantes</strong> (graines germées). <strong>Iode</strong> (wakame). Super soupe santé."
+                }
+            },
+            {
+                day: 20,
+                theme: "Tradition Française Revisitée",
+                breakfast: {
+                    name: "Croissant Complet & Compote Maison",
+                    ingredients: ["1 croissant aux céréales", "2 pommes", "Cannelle", "Yaourt nature", "Noisettes"],
+                    recipe: "Faites cuire pommes avec cannelle (compote). Servez croissant avec compote et yaourt. Parsemez de noisettes.",
+                    benefits: "🥐 <strong>Plaisir français</strong> avec version céréales. <strong>Fibres</strong> (compote, céréales). <strong>Probiotiques</strong> (yaourt). <strong>Magnésium</strong> (noisettes). Petit-déjeuner équilibré gourmand."
+                },
+                lunch: {
+                    name: "Bœuf Bourguignon Allégé & Tagliatelles",
+                    ingredients: ["200g bœuf maigre", "Carottes", "Champignons", "Oignons", "Vin rouge", "Bouillon", "Tagliatelles complètes"],
+                    recipe: "Faites mijoter bœuf avec légumes, vin et bouillon (1h30). Servez avec tagliatelles complètes.",
+                    benefits: "🍷 <strong>Protéines</strong> + <strong>fer</strong> (bœuf). <strong>Antioxydants</strong> (vin rouge modéré). <strong>Fibres</strong> (champignons, pâtes complètes). <strong>Vitamine A</strong> (carottes). Classique français réconfortant."
+                },
+                dinner: {
+                    name: "Soupe à l'Oignon Gratinée Légère",
+                    ingredients: ["4 oignons", "Bouillon bœuf", "Pain complet", "Fromage râpé", "Thym"],
+                    recipe: "Caramélisez oignons (20 min). Ajoutez bouillon, thym (20 min). Versez en bols. Ajoutez pain et fromage. Gratinez.",
+                    benefits: "🧅 <strong>Quercétine</strong> (oignon) anti-inflammatoire. <strong>Prébiotiques</strong> santé intestinale. <strong>Calcium</strong> (fromage). <strong>Bouillon</strong> minéraux. Soupe française réconfortante."
+                }
+            },
+            {
+                day: 21,
+                theme: "Vitalité Orientale",
+                breakfast: {
+                    name: "Petit-Déjeuner Turc (Kahvaltı)",
+                    ingredients: ["Œuf dur", "Fromage feta", "Olives", "Tomate", "Concombre", "Pain pita", "Miel", "Noix"],
+                    recipe: "Disposez tous les éléments dans des petites coupelles. Servez ensemble style buffet turc.",
+                    benefits: "🇹🇷 <strong>Protéines</strong> (œuf, feta). <strong>Graisses saines</strong> (olives, noix). <strong>Hydratation</strong> (légumes). <strong>Diversité</strong> nutriments. Petit-déjeuner oriental complet et convivial."
+                },
+                lunch: {
+                    name: "Kebab Maison Poulet & Taboulé",
+                    ingredients: ["200g poulet", "Épices kebab", "Tomates", "Laitue", "Yaourt", "Pain pita", "Taboulé (boulgour, persil, menthe)"],
+                    recipe: "Grillez poulet mariné aux épices. Préparez taboulé. Montez sandwich pita avec poulet, crudités, yaourt. Servez avec taboulé.",
+                    benefits: "🥙 <strong>Protéines maigres</strong> (poulet). <strong>Probiotiques</strong> (yaourt). <strong>Vitamines</strong> (persil, menthe). <strong>Fibres</strong> (boulgour). Version maison saine du kebab."
+                },
+                dinner: {
+                    name: "Tajine Légumes & Pois Chiches",
+                    ingredients: ["Courgettes", "Aubergines", "Poivrons", "Pois chiches", "Tomates", "Ras-el-hanout", "Citron confit", "Semoule"],
+                    recipe: "Faites mijoter tous les légumes avec épices et citron confit (40 min). Servez avec semoule.",
+                    benefits: "🍲 <strong>Protéines végétales</strong> (pois chiches). <strong>Épices</strong> antioxydantes. <strong>Légumes variés</strong>. <strong>Citron confit</strong> probiotiques. Tajine marocain végétarien savoureux."
+                }
+            },
+            {
+                day: 22,
+                theme: "Energie Tropicale",
+                breakfast: {
+                    name: "Smoothie Tropical Ananas-Coco",
+                    ingredients: ["200g ananas", "1 banane", "Lait de coco", "Graines de chia", "Mangue", "Noix de coco râpée"],
+                    recipe: "Mixez ananas, banane, mangue avec lait de coco. Ajoutez chia. Garnissez de coco râpée.",
+                    benefits: "🍍 <strong>Bromélaïne</strong> (ananas) digestion. <strong>Vitamine C</strong> immunité. <strong>TCM</strong> (coco) énergie rapide. <strong>Magnésium</strong> (banane). <strong>Oméga-3</strong> (chia). Smoothie paradisiaque!"
+                },
+                lunch: {
+                    name: "Poisson Grillé Sauce Coco-Curry",
+                    ingredients: ["150g poisson blanc", "Lait de coco", "Curry", "Citron vert", "Coriandre", "Riz jasmin", "Légumes vapeur"],
+                    recipe: "Grillez poisson. Préparez sauce (coco, curry, citron). Servez poisson nappé de sauce avec riz et légumes.",
+                    benefits: "🐠 <strong>Protéines maigres</strong> (poisson). <strong>TCM</strong> (coco). <strong>Curcuma</strong> (curry) anti-inflammatoire. <strong>Vitamine C</strong> (citron vert). Saveurs exotiques santé."
+                },
+                dinner: {
+                    name: "Salade de Papaye Verte (Som Tam)",
+                    ingredients: ["Papaye verte", "Tomates cerises", "Haricots longs", "Cacahuètes", "Citron vert", "Sauce poisson", "Piment"],
+                    recipe: "Râpez papaye. Pilez ail, piment, cacahuètes. Mélangez avec papaye, tomates, haricots, sauce.",
+                    benefits: "🥗 <strong>Enzymes digestives</strong> (papaye). <strong>Vitamine C</strong> abondante. <strong>Protéines</strong> (cacahuètes). <strong>Capsaïcine</strong> (piment) métabolisme. Salade thaï rafraîchissante et détox."
+                }
+            },
+            {
+                day: 23,
+                theme: "Détox Douce",
+                breakfast: {
+                    name: "Eau Citronnée & Toast Avocat-Œuf",
+                    ingredients: ["1 citron", "Pain complet", "1 avocat", "2 œufs", "Graines de sésame", "Piment d'Espelette"],
+                    recipe: "Buvez eau tiède + jus de citron. Écrasez avocat sur toast. Ajoutez œuf poché, sésame, piment.",
+                    benefits: "🍋 <strong>Citron à jeun</strong> détox foie. <strong>Graisses saines</strong> (avocat). <strong>Protéines</strong> (œuf). <strong>Calcium</strong> (sésame). <strong>Fibres</strong> (pain complet). Démarrage détox énergisant."
+                },
+                lunch: {
+                    name: "Salade Detox Arc-en-Ciel",
+                    ingredients: ["Chou kale", "Betterave", "Carotte", "Avocat", "Graines germées", "Noix", "Vinaigrette citron"],
+                    recipe: "Massez kale avec citron (attendrir). Ajoutez légumes râpés, avocat, graines. Parsemez de noix. Assaisonnez.",
+                    benefits: "🌈 <strong>Kale</strong> super aliment (vitamines K, A, C). <strong>Betterave</strong> détox foie. <strong>Graines germées</strong> enzymes. <strong>Oméga-3</strong> (noix). Salade detox complète."
+                },
+                dinner: {
+                    name: "Bouillon d'Os & Légumes",
+                    ingredients: ["Os de bœuf", "Carottes", "Céleri", "Oignon", "Ail", "Vinaigre de cidre", "Herbes"],
+                    recipe: "Faites mijoter os avec vinaigre et légumes (4-8h minimum). Filtrez. Servez bouillon clair avec légumes.",
+                    benefits: "🦴 <strong>Collagène</strong> santé articulaire, peau. <strong>Glycine</strong> détox. <strong>Minéraux</strong> biodisponibles. <strong>Gélatine</strong> muqueuse intestinale. Bouillon ancestral ultra-nutritif."
+                }
+            },
+            {
+                day: 24,
+                theme: "Force Nordique",
+                breakfast: {
+                    name: "Skyr Islandais & Granola Maison",
+                    ingredients: ["200g skyr", "Granola maison", "Myrtilles", "Miel", "Amandes"],
+                    recipe: "Servez skyr dans un bol. Ajoutez granola, myrtilles, amandes, filet de miel.",
+                    benefits: "🇮🇸 <strong>Protéines concentrées</strong> (skyr 10g/100g). <strong>Probiotiques</strong>. <strong>Calcium</strong>. <strong>Antioxydants</strong> (myrtilles). <strong>Magnésium</strong> (amandes). Petit-déjeuner viking nutritif."
+                },
+                lunch: {
+                    name: "Ragoût de Renne aux Airelles (adapté Bœuf)",
+                    ingredients: ["200g bœuf", "Champignons", "Airelles", "Crème", "Bouillon", "Purée de pomme de terre"],
+                    recipe: "Faites mijoter bœuf avec champignons et bouillon (1h). Ajoutez airelles et crème (5 min). Servez avec purée.",
+                    benefits: "🦌 <strong>Protéines</strong> (viande). <strong>Fer</strong> + <strong>vitamine B12</strong>. <strong>Antioxydants</strong> (airelles). <strong>Potassium</strong> (pomme de terre). Ragoût nordique réconfortant."
+                },
+                dinner: {
+                    name: "Harengs Marinés & Pain de Seigle",
+                    ingredients: ["Harengs marinés", "Pain de seigle", "Crème fraîche", "Aneth", "Oignon rouge", "Pomme de terre"],
+                    recipe: "Servez harengs avec pommes de terre vapeur, crème, oignon, aneth. Pain de seigle à côté.",
+                    benefits: "🐟 <strong>Oméga-3</strong> (harengs). <strong>Vitamine D</strong>. <strong>Probiotiques</strong> (fermentation). <strong>Fibres</strong> (seigle). Tradition scandinave simple et santé."
+                }
+            },
+            {
+                day: 25,
+                theme: "Équilibre Japonais",
+                breakfast: {
+                    name: "Petit-Déjeuner Japonais Traditionnel",
+                    ingredients: ["Riz blanc", "Miso", "Natto", "Œuf", "Algue nori", "Daikon mariné", "Thé vert"],
+                    recipe: "Servez bol de riz, soupe miso, natto, œuf, algue, daikon. Buvez thé vert.",
+                    benefits: "🇯🇵 <strong>Protéines</strong> (natto, œuf). <strong>Probiotiques</strong> (miso, natto). <strong>Iode</strong> (nori). <strong>Catéchines</strong> (thé vert). Petit-déjeuner équilibré japonais."
+                },
+                lunch: {
+                    name: "Donburi Poulet-Œuf (Oyakodon)",
+                    ingredients: ["150g poulet", "2 œufs", "Oignon", "Sauce soja", "Mirin", "Dashi", "Riz japonais", "Ciboule"],
+                    recipe: "Cuisez poulet avec oignon dans sauce (soja, mirin, dashi). Ajoutez œufs battus, couvrez. Servez sur riz avec ciboule.",
+                    benefits: "🍚 <strong>Protéines complètes</strong> (poulet, œuf). <strong>Oméga-3</strong> (œuf). <strong>Umami</strong> (dashi) satisfaction. <strong>Vitamine B</strong>. Donburi japonais réconfortant."
+                },
+                dinner: {
+                    name: "Soupe Udon aux Légumes",
+                    ingredients: ["Nouilles udon", "Dashi", "Tofu", "Champignons shiitake", "Pak choi", "Sauce soja", "Ciboule"],
+                    recipe: "Faites chauffer dashi. Ajoutez nouilles, tofu, champignons, pak choi. Assaisonnez sauce soja. Garnissez ciboule.",
+                    benefits: "🍜 <strong>Glucides complexes</strong> (udon blé complet). <strong>Protéines</strong> (tofu). <strong>Bêta-glucanes</strong> (shiitake). <strong>Vitamines K, C</strong> (pak choi). Soupe japonaise équilibrée."
+                }
+            },
+            {
+                day: 26,
+                theme: "Saveurs Libanaises",
+                breakfast: {
+                    name: "Manakish Zaatar & Labneh",
+                    ingredients: ["Pain pita", "Zaatar", "Huile d'olive", "Labneh", "Tomates", "Concombre", "Menthe"],
+                    recipe: "Badigeonnez pita d'huile et zaatar. Grillez. Servez avec labneh et crudités.",
+                    benefits: "🌿 <strong>Zaatar</strong> (thym, sésame, sumac) antioxydants. <strong>Probiotiques</strong> (labneh). <strong>Calcium</strong>. <strong>Graisses saines</strong> (huile d'olive). Petit-déjeuner libanais aromatique."
+                },
+                lunch: {
+                    name: "Mezze Libanais Complet",
+                    ingredients: ["Houmous", "Moutabal", "Taboulé", "Falafels", "Pain pita", "Olives", "Feuilles de vigne"],
+                    recipe: "Disposez tous les mezze dans des coupelles. Servez avec pain pita chaud.",
+                    benefits: "🥙 <strong>Protéines végétales</strong> (pois chiches). <strong>Tahini</strong> calcium. <strong>Herbes fraîches</strong> vitamines. <strong>Graisses saines</strong> (huile d'olive). Festin libanais végétarien."
+                },
+                dinner: {
+                    name: "Poulet Shawarma & Salade Fattoush",
+                    ingredients: ["200g poulet", "Épices shawarma", "Yaourt", "Salade fattoush (laitue, tomate, concombre, pain pita grillé, sumac)"],
+                    recipe: "Marinez poulet aux épices. Grillez. Préparez salade avec pain grillé croustillant et vinaigrette sumac. Servez ensemble.",
+                    benefits: "🍗 <strong>Protéines</strong> (poulet). <strong>Épices</strong> antioxydantes. <strong>Probiotiques</strong> (yaourt). <strong>Sumac</strong> vitamine C. <strong>Légumes frais</strong>. Saveurs libanaises authentiques."
+                }
+            },
+            {
+                day: 27,
+                theme: "Power Green",
+                breakfast: {
+                    name: "Green Smoothie Épinards-Banane-Spiruline",
+                    ingredients: ["2 poignées épinards", "1 banane", "1 c.c. spiruline", "Lait d'amande", "Graines de lin", "Datte"],
+                    recipe: "Mixez tous les ingrédients jusqu'à texture lisse. Buvez frais.",
+                    benefits: "💚 <strong>Chlorophylle</strong> détox. <strong>Spiruline</strong> protéines complètes + B12. <strong>Magnésium</strong> (épinards). <strong>Oméga-3</strong> (lin). Super smoothie vert énergisant."
+                },
+                lunch: {
+                    name: "Salade Kale-Quinoa-Avocat",
+                    ingredients: ["Kale", "Quinoa", "Avocat", "Edamame", "Graines de courge", "Citron", "Huile d'olive"],
+                    recipe: "Massez kale avec citron. Ajoutez quinoa cuit, avocat, edamame, graines. Assaisonnez huile d'olive.",
+                    benefits: "🥬 <strong>Protéines complètes</strong> (quinoa, edamame). <strong>Vitamines K, A, C</strong> (kale). <strong>Graisses saines</strong> (avocat). <strong>Magnésium, zinc</strong>. Salade super aliments."
+                },
+                dinner: {
+                    name: "Velouté Brocoli-Épinards & Amandes",
+                    ingredients: ["Brocoli", "Épinards", "Bouillon légumes", "Crème d'amande", "Ail", "Amandes effilées"],
+                    recipe: "Cuisez brocoli et épinards dans bouillon. Mixez avec ail et crème d'amande. Servez avec amandes grillées.",
+                    benefits: "🥦 <strong>Sulforaphane</strong> (brocoli) anticancer. <strong>Fer</strong> (épinards). <strong>Magnésium</strong> (amandes). <strong>Calcium</strong>. Velouté vert ultra-nutritif."
+                }
+            },
+            {
+                day: 28,
+                theme: "Protéines Végétales",
+                breakfast: {
+                    name: "Tofu Brouillé Curcuma & Toast",
+                    ingredients: ["200g tofu ferme", "Curcuma", "Levure nutritionnelle", "Épinards", "Tomates", "Pain complet"],
+                    recipe: "Émiettez tofu. Faites revenir avec curcuma, levure, épinards, tomates. Servez sur toast.",
+                    benefits: "🌱 <strong>Protéines végétales</strong> (tofu). <strong>Curcuma</strong> anti-inflammatoire. <strong>Vitamine B12</strong> (levure nutritionnelle). <strong>Fer</strong> (épinards). Brouillé végétal nutritif."
+                },
+                lunch: {
+                    name: "Curry de Lentilles Vertes & Légumes",
+                    ingredients: ["200g lentilles vertes", "Carottes", "Courgettes", "Lait de coco", "Curry", "Riz complet"],
+                    recipe: "Cuisez lentilles avec légumes, curry et lait de coco (25 min). Servez avec riz.",
+                    benefits: "🫘 <strong>Protéines + fibres</strong> (lentilles). <strong>Fer</strong> + <strong>folates</strong>. <strong>TCM</strong> (coco). <strong>Curcuma</strong> (curry). Curry végétarien complet."
+                },
+                dinner: {
+                    name: "Tempeh Grillé Mariné & Légumes Sautés",
+                    ingredients: ["200g tempeh", "Sauce soja", "Gingembre", "Ail", "Brocoli", "Poivrons", "Riz"],
+                    recipe: "Marinez tempeh (soja, gingembre, ail). Grillez. Faites sauter légumes. Servez avec riz.",
+                    benefits: "🫘 <strong>Protéines complètes</strong> (tempeh fermenté). <strong>Probiotiques</strong>. <strong>Isoflavones</strong>. <strong>Magnésium</strong>. Alternative protéinée végétale excellente."
+                }
+            },
+            {
+                day: 29,
+                theme: "Fusion Moderne",
+                breakfast: {
+                    name: "Bagel Saumon-Cream Cheese & Câpres",
+                    ingredients: ["Bagel complet", "Cream cheese", "Saumon fumé", "Câpres", "Oignon rouge", "Aneth"],
+                    recipe: "Garnissez bagel de cream cheese, saumon, câpres, oignon, aneth.",
+                    benefits: "🥯 <strong>Oméga-3</strong> (saumon). <strong>Protéines</strong> complètes. <strong>Calcium</strong> (cream cheese). <strong>Antioxydants</strong> (câpres). Classique new-yorkais nutritif."
+                },
+                lunch: {
+                    name: "Wrap Poulet-Avocat-Crudités",
+                    ingredients: ["Tortilla complète", "Poulet grillé", "Avocat", "Laitue", "Tomate", "Houmous", "Graines"],
+                    recipe: "Étalez houmous sur tortilla. Ajoutez poulet, avocat, crudités, graines. Roulez serré.",
+                    benefits: "🌯 <strong>Protéines</strong> (poulet, houmous). <strong>Graisses saines</strong> (avocat). <strong>Fibres</strong> (tortilla complète, légumes). <strong>Pratique</strong> et complet."
+                },
+                dinner: {
+                    name: "Tataki de Thon & Salade Wakame",
+                    ingredients: ["150g thon rouge", "Graines de sésame", "Sauce soja", "Wakame", "Concombre", "Gingembre mariné"],
+                    recipe: "Saisissez thon enrobé de sésame 30 sec de chaque côté. Tranchez. Servez avec salade wakame.",
+                    benefits: "🐟 <strong>Oméga-3 concentrés</strong> (thon). <strong>Protéines qualité</strong>. <strong>Iode</strong> (wakame). <strong>Sélénium</strong>. Fusion japonaise raffinée et saine."
+                }
+            },
+            {
+                day: 30,
+                theme: "Célébration Santé",
+                breakfast: {
+                    name: "Brunch Bowl Complet",
+                    ingredients: ["Œufs pochés", "Avocat", "Saumon fumé", "Quinoa", "Épinards", "Tomates cerises", "Graines"],
+                    recipe: "Disposez quinoa, épinards sautés, avocat, tomates, saumon. Ajoutez œufs pochés. Parsemez de graines.",
+                    benefits: "🎉 <strong>Protéines multiples</strong> (œufs, saumon, quinoa). <strong>Oméga-3</strong>. <strong>Graisses saines</strong>. <strong>Vitamines complètes</strong>. Bowl célébration ultra-nutritif!"
+                },
+                lunch: {
+                    name: "Paëlla aux Fruits de Mer",
+                    ingredients: ["Riz rond", "Crevettes", "Moules", "Calamars", "Poivrons", "Petits pois", "Safran", "Citron"],
+                    recipe: "Faites revenir fruits de mer et légumes. Ajoutez riz et bouillon safran. Cuisez 20 min. Servez avec citron.",
+                    benefits: "🥘 <strong>Protéines marines</strong> variées. <strong>Iode</strong>, <strong>zinc</strong>, <strong>sélénium</strong>. <strong>Safran</strong> antioxydant. <strong>Vitamines B</strong>. Paëlla festive espagnole."
+                },
+                dinner: {
+                    name: "Plateau de Fromages & Fruits Frais",
+                    ingredients: ["Sélection fromages", "Raisins", "Figues", "Noix", "Pain complet", "Miel"],
+                    recipe: "Disposez fromages variés avec fruits frais, noix et pain. Arrosez miel sur fromages doux.",
+                    benefits: "🧀 <strong>Calcium</strong> (fromages). <strong>Protéines</strong>. <strong>Probiotiques</strong> (fromages fermentés). <strong>Antioxydants</strong> (fruits). <strong>Oméga-3</strong> (noix). Plateau gourmand équilibré."
+                }
+            }
         ]
     };
 
@@ -968,7 +1724,11 @@
             if(page==='home') document.querySelectorAll('.nav-item')[0].classList.add('active');
             if(page==='body') document.querySelectorAll('.nav-item')[1].classList.add('active');
             if(page==='mind') document.querySelectorAll('.nav-item')[2].classList.add('active');
-            if(page==='test') document.querySelectorAll('.nav-item')[3].classList.add('active');
+            if(page==='nutrition') document.querySelectorAll('.nav-item')[3].classList.add('active');
+            if(page==='test') document.querySelectorAll('.nav-item')[4].classList.add('active');
+            
+            // Scroll to top on navigation
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     };
 
@@ -1305,22 +2065,197 @@
 
     // --- CBT APP (Cognitive Reframing) ---
     const cbtApp = {
-        process: () => {
-            const input = document.getElementById('cbt-negative').value;
-            if(!input) return alert("⚠️ Écrivez une pensée d'abord.");
+        
+        analyzeThought: (thought) => {
+            const lower = thought.toLowerCase();
             
-            const reframe = DB.cbtReframes[Math.floor(Math.random() * DB.cbtReframes.length)];
-            document.getElementById('cbt-output').textContent = reframe;
-            document.getElementById('cbt-result').style.display = 'block';
+            // Détection des distorsions cognitives par mots-clés
+            const patterns = {
+                catastrophe: /catastrophe|terrible|horrible|pire|fin du monde|désastre|tragique|affreux/i,
+                binaire: /toujours|jamais|tout|rien|personne|tout le monde|complètement|totalement/i,
+                surgeneralisation: /chaque fois|à chaque fois|encore|de nouveau|comme d'habitude/i,
+                personnalisation: /ma faute|c'est moi|je suis responsable|à cause de moi/i,
+                lecture_pensees: /il\/elle pense|ils pensent|tout le monde pense|on va penser|ils vont dire/i,
+                etiquetage: /je suis (un|une) .*(nul|raté|perdant|loser|idiot|incapable)/i,
+                obligation: /je dois|il faut|je devrais|il faudrait|obligé/i,
+                filtrage: /seulement|juste|que|rien que|rien d'autre/i,
+                echec: /échouer|rater|échec|raté|perdre|perdu/i,
+                rejet: /détester|haïr|rejeter|abandonner|seul|personne/i,
+                futur_negatif: /jamais|plus jamais|toujours|ça ne changera|rien ne changera/i,
+                jugement: /nul|mauvais|pathétique|ridicule|honteux|minable/i
+            };
+            
+            // Identifier les distorsions présentes
+            const distortions = [];
+            if(patterns.catastrophe.test(thought)) distortions.push('catastrophisme');
+            if(patterns.binaire.test(thought)) distortions.push('pensée binaire');
+            if(patterns.surgeneralisation.test(thought)) distortions.push('surgénéralisation');
+            if(patterns.personnalisation.test(thought)) distortions.push('personnalisation');
+            if(patterns.lecture_pensees.test(thought)) distortions.push('lecture de pensées');
+            if(patterns.etiquetage.test(thought)) distortions.push('étiquetage');
+            if(patterns.obligation.test(thought)) distortions.push('exigences tyranniques');
+            if(patterns.filtrage.test(thought)) distortions.push('filtrage mental');
+            if(patterns.echec.test(thought)) distortions.push('peur de l\'échec');
+            if(patterns.rejet.test(thought)) distortions.push('peur du rejet');
+            
+            // Contextes thématiques
+            const contexts = {
+                travail: /travail|job|patron|collègue|réunion|projet|tâche|bureau|entreprise|carrière/i,
+                social: /ami|amitié|relation|sortir|invité|fête|groupe|gens|monde/i,
+                performance: /examen|test|compétition|évaluation|présentation|performance|réussir/i,
+                apparence: /corps|poids|moche|laid|apparence|physique|regarder/i,
+                amour: /amour|couple|petit|relation|aimer|amoureuse|copain|copine/i,
+                famille: /parent|mère|père|famille|enfant|frère|sœur/i,
+                sante: /santé|maladie|douleur|symptôme|malade|médecin/i,
+                argent: /argent|financier|dette|payer|acheter|riche|pauvre/i
+            };
+            
+            let context = 'général';
+            for(let [key, pattern] of Object.entries(contexts)) {
+                if(pattern.test(thought)) { context = key; break; }
+            }
+            
+            return { distortions, context, thought };
         },
+        
+        generateReframe: (analysis) => {
+            const { distortions, context, thought } = analysis;
+            
+            let reframe = {
+                title: "🔍 Analyse de votre pensée",
+                distortions_detected: "",
+                questions: [],
+                alternative: "",
+                action: ""
+            };
+            
+            // Distorsions détectées
+            if(distortions.length > 0) {
+                reframe.distortions_detected = `<strong>Distorsions cognitives identifiées :</strong> ${distortions.join(', ')}<br><br>`;
+            }
+            
+            // Questions de recadrage selon les distorsions
+            if(distortions.includes('catastrophisme')) {
+                reframe.questions.push("📊 <strong>Test de réalité :</strong> Quelle est la VRAIE probabilité que le pire scénario se produise ? Sur 10 situations similaires dans votre passé, combien se sont vraiment terminées en catastrophe ?");
+                reframe.questions.push("🎯 <strong>Et si ça arrive ?</strong> Même dans le pire des cas, quelles ressources avez-vous pour y faire face ? Avez-vous déjà surmonté des difficultés avant ?");
+            }
+            
+            if(distortions.includes('pensée binaire')) {
+                reframe.questions.push("🌈 <strong>Les nuances existent :</strong> Entre 'parfait' et 'nul', il y a 98 autres possibilités. Où vous situez-vous VRAIMENT sur cette échelle de 0 à 100 ?");
+                reframe.questions.push("📈 <strong>Progrès vs Perfection :</strong> Au lieu de 'tout ou rien', pouvez-vous célébrer les petits pas ? 70% de réussite, c'est déjà énorme.");
+            }
+            
+            if(distortions.includes('surgénéralisation')) {
+                reframe.questions.push("🔎 <strong>Un événement ≠ un schéma :</strong> Cette situation s'est produite X fois. Mais combien de fois l'inverse s'est-il produit ? Ne confondez-vous pas exception et règle ?");
+                reframe.questions.push("📅 <strong>Mémoire sélective :</strong> Votre cerveau se souvient mieux des échecs que des réussites (biais de négativité). Quelles sont 3 fois où ça s'est BIEN passé ?");
+            }
+            
+            if(distortions.includes('personnalisation')) {
+                reframe.questions.push("🎲 <strong>Facteurs externes :</strong> Quels éléments hors de votre contrôle ont contribué à cette situation ? (Contexte, timing, actions d'autrui, hasard...)");
+                reframe.questions.push("👥 <strong>Responsabilité partagée :</strong> Si un ami vivait cela, lui diriez-vous que c'est 100% sa faute ? Pourquoi vous traiter différemment ?");
+            }
+            
+            if(distortions.includes('lecture de pensées')) {
+                reframe.questions.push("🔮 <strong>Preuves concrètes :</strong> Avez-vous VRAIMENT demandé à la personne ce qu'elle pense ? Ou supposez-vous ? Les gens sont-ils télépathes ?");
+                reframe.questions.push("💭 <strong>Projection :</strong> N'est-ce pas plutôt VOUS qui pensez cela de vous-même ? Vous projetez vos peurs sur les autres.");
+            }
+            
+            if(distortions.includes('étiquetage')) {
+                reframe.questions.push("🏷️ <strong>Comportement ≠ Identité :</strong> Vous avez fait une erreur (comportement ponctuel), cela ne fait pas de vous 'un raté' (identité globale). Nuance cruciale.");
+                reframe.questions.push("📊 <strong>Liste de vos qualités :</strong> Citez 5 qualités que vous possédez. Cette étiquette négative efface-t-elle TOUT ce que vous êtes ? Impossible.");
+            }
+            
+            if(distortions.includes('exigences tyranniques')) {
+                reframe.questions.push("⚖️ <strong>'Dois' vs 'Préfère' :</strong> Remplacez 'Je DOIS' par 'Je PRÉFÉRERAIS'. Sentez-vous la pression diminuer ? Les préférences sont flexibles, les obligations rigides.");
+                reframe.questions.push("🎯 <strong>Standards réalistes :</strong> Appliquez-vous ce 'il faut' à vos amis aussi ? Non ? Alors pourquoi être plus dur avec vous-même ?");
+            }
+            
+            if(distortions.includes('filtrage mental')) {
+                reframe.questions.push("🔦 <strong>Loupe sur le négatif :</strong> Vous focalisez sur 1 élément négatif en ignorant 10 positifs. Listez maintenant 3 choses qui ont bien fonctionné dans cette situation.");
+                reframe.questions.push("⚖️ <strong>Vision d'ensemble :</strong> Si vous racontiez cette situation à un journaliste objectif, que dirait son article ? Seulement du négatif ?");
+            }
+            
+            // Pas de distorsions détectées = questions générales
+            if(distortions.length === 0) {
+                reframe.questions.push("🤔 <strong>Fait ou interprétation ?</strong> Séparez ce qui est factuellement vrai de votre interprétation subjective. Où est la preuve absolue ?");
+                reframe.questions.push("👥 <strong>Regard extérieur :</strong> Que diriez-vous à votre meilleur ami s'il vous confiait cette pensée ? Pourquoi ne pas vous offrir la même compassion ?");
+                reframe.questions.push("⏰ <strong>Test des 5 ans :</strong> Dans 5 ans, cette situation aura-t-elle encore de l'importance ? Si non, pourquoi lui donner tant de pouvoir maintenant ?");
+            }
+            
+            // Pensée alternative selon le contexte
+            const alternatives = {
+                travail: "💼 <strong>Recadrage professionnel :</strong> 'Mon travail ne définit pas ma valeur. Je fais de mon mieux avec les ressources que j'ai. Une erreur est une opportunité d'apprentissage, pas un jugement sur ma compétence.'",
+                social: "👥 <strong>Recadrage social :</strong> 'Les gens sont trop occupés par leurs propres vies pour me juger autant que je l'imagine. Ceux qui comptent vraiment m'acceptent tel que je suis. Une interaction inconfortable ≠ rejet total.'",
+                performance: "🎯 <strong>Recadrage performance :</strong> 'Ma valeur ne dépend pas d'un résultat ponctuel. L'échec fait partie de l'apprentissage. Les personnes que j'admire ont échoué des centaines de fois avant de réussir.'",
+                apparence: "✨ <strong>Recadrage apparence :</strong> 'Mon corps m'accompagne chaque jour et mérite du respect, pas de la critique. Les standards de beauté sont socialement construits et changeants. Je suis bien plus que mon apparence physique.'",
+                amour: "❤️ <strong>Recadrage relationnel :</strong> 'L'amour sain ne demande pas la perfection. Si cette relation n'est pas faite pour moi, c'est qu'il y a mieux ailleurs. Ma complétude ne dépend pas de quelqu'un d'autre.'",
+                famille: "🏠 <strong>Recadrage familial :</strong> 'Je ne suis pas responsable des attentes irréalistes d'autrui. Je peux aimer ma famille tout en établissant des limites saines. Leur approbation n'est pas indispensable à mon bonheur.'",
+                sante: "🏥 <strong>Recadrage santé :</strong> 'Mon anxiété amplifie les symptômes. Beaucoup de sensations sont bénignes. Je peux consulter un professionnel pour me rassurer plutôt que de ruminer seul.'",
+                argent: "💰 <strong>Recadrage financier :</strong> 'Ma valeur humaine n'est pas mon compte en banque. L'argent est un outil, pas un but. J'ai surmonté des difficultés financières avant, je peux trouver des solutions créatives.'",
+                général: "🧠 <strong>Pensée alternative équilibrée :</strong> 'Cette situation est difficile, mais gérable. J'ai des ressources et des compétences. Ce n'est pas agréable, mais c'est temporaire. Je peux demander de l'aide si besoin.'"
+            };
+            
+            reframe.alternative = alternatives[context] || alternatives.général;
+            
+            // Action concrète
+            const actions = {
+                catastrophisme: "📝 <strong>Action :</strong> Écrivez les 3 scénarios : pire/réaliste/meilleur. Préparez un plan B pour le scénario réaliste (pas le pire).",
+                'pensée binaire': "📊 <strong>Action :</strong> Notez vos 'réussites partielles' de la semaine. Célébrez le progrès, pas la perfection.",
+                surgénéralisation: "📋 <strong>Action :</strong> Listez 5 contre-exemples à votre généralisation. Cherchez activement les exceptions.",
+                personnalisation: "🎲 <strong>Action :</strong> Faites la liste de tous les facteurs (10+) ayant contribué à la situation. Estimez votre % de responsabilité réel.",
+                'lecture de pensées': "💬 <strong>Action :</strong> Testez votre hypothèse en DEMANDANT directement à la personne (communication assertive).",
+                étiquetage: "🏷️ <strong>Action :</strong> Remplacez 'Je suis...' par 'J'ai fait...' + listez 10 qualités/compétences que vous possédez.",
+                'exigences tyranniques': "✏️ <strong>Action :</strong> Réécrivez vos 'je dois' en 'je préférerais'. Notez la différence émotionnelle ressentie.",
+                'filtrage mental': "✅ <strong>Action :</strong> Journal de gratitude quotidien : 3 choses positives avant de dormir (recâble le cerveau).",
+                'peur de l\'échec': "🎯 <strong>Action :</strong> Listez 3 'échecs' passés qui vous ont appris quelque chose de précieux. L'échec est un professeur.",
+                'peur du rejet': "💪 <strong>Action :</strong> Exposez-vous progressivement : demandez de petites choses, acceptez de décevoir parfois. Le rejet n'est pas mortel."
+            };
+            
+            if(distortions.length > 0) {
+                reframe.action = actions[distortions[0]] || "📝 <strong>Action :</strong> Notez cette pensée dans votre journal. Relisez-la demain : paraît-elle toujours aussi vraie ?";
+            } else {
+                reframe.action = "📝 <strong>Action :</strong> Écrivez cette pensée alternative sur un papier. Relisez-la 3× par jour pendant une semaine. Votre cerveau va l'intégrer progressivement.";
+            }
+            
+            return reframe;
+        },
+        
+        process: () => {
+            const input = document.getElementById('cbt-negative').value.trim();
+            if(!input) return alert("⚠️ Écrivez d'abord une pensée négative.");
+            
+            if(input.length < 10) return alert("⚠️ Décrivez votre pensée plus en détail (minimum 10 caractères).");
+            
+            const analysis = cbtApp.analyzeThought(input);
+            const reframe = cbtApp.generateReframe(analysis);
+            
+            let output = reframe.distortions_detected;
+            
+            output += `<div style="margin:15px 0">`;
+            reframe.questions.forEach(q => {
+                output += `<div style="margin-bottom:15px;padding:12px;background:rgba(149, 117, 205, 0.08);border-radius:10px">${q}</div>`;
+            });
+            output += `</div>`;
+            
+            output += `<div style="margin:20px 0;padding:15px;background:rgba(102, 187, 106, 0.1);border-radius:12px;border-left:4px solid var(--relax)">${reframe.alternative}</div>`;
+            
+            output += `<div style="margin-top:20px;padding:15px;background:rgba(255, 138, 101, 0.1);border-radius:12px;border-left:4px solid var(--accent)">${reframe.action}</div>`;
+            
+            document.getElementById('cbt-output').innerHTML = output;
+            document.getElementById('cbt-result').style.display = 'block';
+            
+            // Scroll vers le résultat
+            document.getElementById('cbt-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        },
+        
         saveToJournal: () => {
             const neg = document.getElementById('cbt-negative').value;
-            const res = document.getElementById('cbt-output').textContent;
+            const res = document.getElementById('cbt-output').innerHTML;
             Store.push('journal', {
-                date: new Date().toLocaleString(), 
-                text: `🔄 RECADRAGE CBT:\n\n❌ Pensée: ${neg}\n\n💡 Question: ${res}`
+                date: new Date().toLocaleString('fr-FR'), 
+                text: `🔄 RECADRAGE CBT:\n\n❌ Pensée automatique:\n${neg}\n\n💡 Analyse et recadrage:\n${res.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')}`
             });
-            alert("💾 Enregistré dans le journal !");
+            alert("💾 Recadrage enregistré dans le journal !");
             document.getElementById('cbt-negative').value = "";
             document.getElementById('cbt-result').style.display = 'none';
         }
@@ -1587,12 +2522,114 @@
     document.getElementById('test-next').onclick = TestApp.next;
     document.getElementById('test-prev').onclick = TestApp.prev;
 
+    // --- NUTRITION APP ---
+    const nutritionApp = {
+        currentDay: 1,
+        
+        init: () => {
+            const today = new Date().getDate();
+            nutritionApp.currentDay = today <= 30 ? today : 1;
+            nutritionApp.display();
+        },
+        
+        display: () => {
+            const menu = DB.menus.find(m => m.day === nutritionApp.currentDay);
+            if(!menu) return;
+            
+            document.getElementById('nutrition-title').textContent = `Menu du Jour ${menu.day} - ${menu.theme}`;
+            document.getElementById('nutrition-date').textContent = `Jour ${menu.day} : ${menu.theme}`;
+            
+            let html = '';
+            
+            // Petit-déjeuner
+            html += `<div style="margin-bottom:30px">
+                <h3 style="color:var(--primary);margin-bottom:10px">☀️ Petit-Déjeuner : ${menu.breakfast.name}</h3>
+                
+                <div style="background:rgba(74, 144, 226, 0.05);padding:15px;border-radius:12px;margin-bottom:10px">
+                    <strong>📋 Ingrédients :</strong><br>
+                    <ul style="margin:8px 0;padding-left:20px">
+                        ${menu.breakfast.ingredients.map(i => `<li>${i}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div style="background:rgba(149, 117, 205, 0.05);padding:15px;border-radius:12px;margin-bottom:10px">
+                    <strong>👨‍🍳 Recette :</strong><br>
+                    <p style="margin:8px 0">${menu.breakfast.recipe}</p>
+                </div>
+                
+                <div class="music-edu" style="border-color:var(--relax);margin:0">
+                    <strong>✨ Bienfaits :</strong><br>
+                    ${menu.breakfast.benefits}
+                </div>
+            </div>`;
+            
+            // Déjeuner
+            html += `<div style="margin-bottom:30px">
+                <h3 style="color:var(--accent);margin-bottom:10px">🌞 Déjeuner : ${menu.lunch.name}</h3>
+                
+                <div style="background:rgba(255, 138, 101, 0.05);padding:15px;border-radius:12px;margin-bottom:10px">
+                    <strong>📋 Ingrédients :</strong><br>
+                    <ul style="margin:8px 0;padding-left:20px">
+                        ${menu.lunch.ingredients.map(i => `<li>${i}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div style="background:rgba(149, 117, 205, 0.05);padding:15px;border-radius:12px;margin-bottom:10px">
+                    <strong>👨‍🍳 Recette :</strong><br>
+                    <p style="margin:8px 0">${menu.lunch.recipe}</p>
+                </div>
+                
+                <div class="music-edu" style="border-color:var(--relax);margin:0">
+                    <strong>✨ Bienfaits :</strong><br>
+                    ${menu.lunch.benefits}
+                </div>
+            </div>`;
+            
+            // Dîner
+            html += `<div style="margin-bottom:30px">
+                <h3 style="color:var(--purple);margin-bottom:10px">🌙 Dîner : ${menu.dinner.name}</h3>
+                
+                <div style="background:rgba(149, 117, 205, 0.05);padding:15px;border-radius:12px;margin-bottom:10px">
+                    <strong>📋 Ingrédients :</strong><br>
+                    <ul style="margin:8px 0;padding-left:20px">
+                        ${menu.dinner.ingredients.map(i => `<li>${i}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div style="background:rgba(149, 117, 205, 0.05);padding:15px;border-radius:12px;margin-bottom:10px">
+                    <strong>👨‍🍳 Recette :</strong><br>
+                    <p style="margin:8px 0">${menu.dinner.recipe}</p>
+                </div>
+                
+                <div class="music-edu" style="border-color:var(--relax);margin:0">
+                    <strong>✨ Bienfaits :</strong><br>
+                    ${menu.dinner.benefits}
+                </div>
+            </div>`;
+            
+            document.getElementById('nutrition-content').innerHTML = html;
+        },
+        
+        nextDay: () => {
+            nutritionApp.currentDay = nutritionApp.currentDay >= 30 ? 1 : nutritionApp.currentDay + 1;
+            nutritionApp.display();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+        
+        prevDay: () => {
+            nutritionApp.currentDay = nutritionApp.currentDay <= 1 ? 30 : nutritionApp.currentDay - 1;
+            nutritionApp.display();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    };
+
     // --- INIT APP ---
     TestApp.init();
     Home.init();
     affirmApp.renderList();
     journalApp.render();
     muscleApp.loadProgram();
+    nutritionApp.init();
 
     // Load saved music links
     ['calm', 'joy', 'fire'].forEach(type => {
